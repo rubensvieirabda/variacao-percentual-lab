@@ -1,19 +1,19 @@
 # Módulo 1 — Variação Percentual
 
-[![CI e GitHub Pages](https://github.com/rubensvieirabda/modulo01-variação-percentual-lab/actions/workflows/deploy-pages.yml/badge.svg)](https://github.com/rubensvieirabda/modulo01-variação-percentual-lab/actions/workflows/deploy-pages.yml)
+[![CI e GitHub Pages](https://github.com/rubensvieirabda/variacao-percentual-lab/actions/workflows/deploy-pages.yml/badge.svg)](https://github.com/rubensvieirabda/variacao-percentual-lab/actions/workflows/deploy-pages.yml)
 
 Aula completa sobre **variação percentual** com Apresentação, Teleprompter e Laboratório de OCR de manuscritos — tudo client-side, sem backend e pronto para GitHub Pages.
 
-**Site:** https://rubensvieirabda.github.io/modulo01-variação-percentual-lab/  
-**Repositório:** https://github.com/rubensvieirabda/modulo01-variação-percentual-lab
+**Site:** https://rubensvieirabda.github.io/variacao-percentual-lab/  
+**Repositório:** https://github.com/rubensvieirabda/variacao-percentual-lab
 
 ## Acesso rápido
 
 | Recurso | Publicado | Local (`npm run serve`) |
 | --- | --- | --- |
-| Laboratório OCR | [`/`](https://rubensvieirabda.github.io/modulo01-variação-percentual-lab/) | `http://localhost:8080/` |
-| Slides da aula | [`/slides.html`](https://rubensvieirabda.github.io/modulo01-variação-percentual-lab/slides.html) | `http://localhost:8080/slides.html` |
-| Teleprompter | [`/tp/`](https://rubensvieirabda.github.io/modulo01-variação-percentual-lab/tp/) | `http://localhost:8080/tp/` |
+| Laboratório OCR | [`/`](https://rubensvieirabda.github.io/variacao-percentual-lab/) | `http://localhost:8080/` |
+| Slides da aula | [`/slides.html`](https://rubensvieirabda.github.io/variacao-percentual-lab/slides.html) | `http://localhost:8080/slides.html` |
+| Teleprompter | [`/tp/`](https://rubensvieirabda.github.io/variacao-percentual-lab/tp/) | `http://localhost:8080/tp/` |
 
 ## O que há no projeto
 

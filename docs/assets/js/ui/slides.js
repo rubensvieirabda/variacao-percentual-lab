@@ -5,7 +5,7 @@
  * Inclui sincronização bidirecional via BroadcastChannel com teleprompter.html.
  */
 
-const SYNC_CHANNEL_NAME = 'modulo01-presentation-sync';
+const SYNC_CHANNEL_NAME = 'presentation-sync';
 const syncChannel = typeof BroadcastChannel !== 'undefined'
   ? new BroadcastChannel(SYNC_CHANNEL_NAME)
   : null;

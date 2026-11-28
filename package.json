@@ -1,11 +1,11 @@
 {
-  "name": "modulo01-variacao-percentual-lab",
+  "name": "variacao-percentual-lab",
   "version": "1.0.0",
   "description": "Módulo 1 — Variação Percentual: apresentação, teleprompter sincronizado e laboratório de OCR de manuscritos, 100% client-side no GitHub Pages.",
-  "homepage": "https://rubensvieirabda.github.io/modulo01-variacao-percentual-lab/",
+  "homepage": "https://rubensvieirabda.github.io/variacao-percentual-lab/",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/rubensvieirabda/modulo01-variacao-percentual-lab.git"
+    "url": "git+https://github.com/rubensvieirabda/variacao-percentual-lab.git"
   },
   "type": "module",
   "scripts": {

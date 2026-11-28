@@ -14,7 +14,7 @@ import { DEFAULT_TELEPROMPTER_SCRIPT } from '../teleprompter/defaultScript.js';
 
 const STORAGE_SETTINGS_KEY = 'mod01_tp_settings_v1';
 const STORAGE_SCRIPT_KEY = 'mod01_tp_script_v1';
-const SYNC_CHANNEL_NAME = 'modulo01-presentation-sync';
+const SYNC_CHANNEL_NAME = 'presentation-sync';
 
 const DEFAULT_SETTINGS = {
   theme: 'oled',
@@ -682,7 +682,7 @@ els.btnExportScript.addEventListener('click', () => {
   const url = URL.createObjectURL(blob);
   const a = document.createElement('a');
   a.href = url;
-  a.download = 'roteiro-modulo01-teleprompter.md';
+  a.download = 'roteiro-teleprompter.md';
   a.click();
   URL.revokeObjectURL(url);
 });
