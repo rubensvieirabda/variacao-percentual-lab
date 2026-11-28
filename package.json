@@ -1,7 +1,12 @@
 {
   "name": "modulo01-variacao-percentual-lab",
   "version": "1.0.0",
-  "description": "Modulo 1 - Variacao Percentual: apresentacao interativa, motor matematico-estatistico e leitor OCR/Visao Computacional client-side para GitHub Pages.",
+  "description": "Módulo 1 — Variação Percentual: apresentação, teleprompter sincronizado e laboratório de OCR de manuscritos, 100% client-side no GitHub Pages.",
+  "homepage": "https://rubensvieirabda.github.io/modulo01-variacao-percentual-lab/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/rubensvieirabda/modulo01-variacao-percentual-lab.git"
+  },
   "type": "module",
   "scripts": {
     "test": "node --test tests/*.test.js",
@@ -9,13 +14,17 @@
     "serve": "npm run build:docs && npx --yes serve -l 8080 docs"
   },
   "keywords": [
+    "variacao-percentual",
     "estatistica",
     "matematica-aplicada",
-    "variacao-percentual",
     "ocr",
     "tesseract-js",
     "computer-vision",
-    "github-pages"
+    "javascript",
+    "teleprompter",
+    "slides",
+    "github-pages",
+    "analise-de-dados"
   ],
   "author": "Rubens Vieira",
   "license": "MIT",
