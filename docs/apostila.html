@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Apostila Formal | Módulo 1 — Variação Percentual</title>
+  <link rel="stylesheet" href="./assets/css/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-tag">MÓDULO 01</span>
+      <span class="brand-title">Fundamentação Matemática e Estatística</span>
+    </div>
+    <nav class="nav-links" aria-label="Navegação do módulo">
+      <a class="nav-pill" href="./index.html">Laboratório</a>
+      <a class="nav-pill" href="./slides.html">Slides</a>
+      <a class="nav-pill" href="./teleprompter.html">Teleprompter</a>
+      <a class="nav-pill active" href="./apostila.html" aria-current="page">Apostila</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <article class="doc-article">
+      <div class="panel-header" style="border-bottom: 1px solid var(--border); padding-bottom: 1rem;">
+        <div>
+          <span class="step-badge">APOSTILA FORMAL</span>
+          <h1 style="margin: 0.45rem 0 0;">Módulo 1 — Variação Percentual: Fundamentação Matemática, Estatística e Aplicações</h1>
+        </div>
+        <a class="btn btn-sm" href="./FUNDAMENTA%C3%87%C3%83O_MATEM%C3%81TICA.md">Ver Markdown Bruto</a>
+      </div>
+
+      <h2>1. Contexto Histórico e Epistemológico</h2>
+      <p>
+        A representação em centésimos nasceu na prática mercantil europeia entre os séculos XV e XVI, sobretudo nas cidades-estado italianas (Veneza, Florença e Gênova). Comerciantes precisavam padronizar cálculos de juros, descontos, impostos e margens comerciais em uma escala comum de base 100. A locução italiana <em>per cento</em> ("por cem") foi abreviada progressivamente em livros-razão manuscritos (<code>p cento</code> → <code>p c°</code> → <code>0/0</code> → <code>%</code>).
+      </p>
+      <ul>
+        <li><strong>Luca Pacioli (1494):</strong> em <em>Summa de arithmetica, geometria, proportioni et proportionalita</em>, sistematizou o cálculo mercantil, as proporções comerciais e o método das partidas dobradas.</li>
+        <li><strong>Simon Stevin (1585):</strong> popularizou o sistema decimal (<em>De Thiende</em>) e publicou tabelas sistemáticas de juros compostos.</li>
+        <li><strong>Jacob Bernoulli (1683) e Leonhard Euler (séc. XVIII):</strong> ao estudar capitalização contínua de taxas percentuais, Bernoulli descobriu o limite fundamental <code>lim<sub>n→∞</sub> (1 + 1/n)<sup>n</sup> = e</code>, conectando taxas discretas ao cálculo exponencial e logarítmico.</li>
+        <li><strong>Étienne Laspeyres (1871), Hermann Paasche (1874) e Irving Fisher (1922):</strong> estabeleceram a Teoria dos Números-Índices, base metodológica dos índices modernos de inflação (como o IPCA do IBGE).</li>
+      </ul>
+
+      <h2>2. Formalismo Matemático</h2>
+      <p>Sejam <strong>V<sub>0</sub> ∈ ℝ</strong> o estado inicial (base em <em>t − 1</em>) e <strong>V<sub>1</sub> ∈ ℝ</strong> o estado final (em <em>t</em>).</p>
+
+      <h3>2.1 Variação Absoluta, Relativa e Fator Multiplicativo</h3>
+      <div class="math-block">
+        ΔV = V<sub>1</sub> − V<sub>0</sub><br />
+        r = (V<sub>1</sub> − V<sub>0</sub>) / V<sub>0</sub> = (V<sub>1</sub> / V<sub>0</sub>) − 1 &nbsp;&nbsp;[para V<sub>0</sub> &gt; 0] &nbsp;&nbsp;|&nbsp;&nbsp; r<sub>%</sub> = 100 · r<br />
+        F = 1 + r = V<sub>1</sub> / V<sub>0</sub> &nbsp;⟹&nbsp; V<sub>1</sub> = V<sub>0</sub> · F
+      </div>
+      <p><strong>Restrições de domínio (armadilhas comuns):</strong></p>
+      <ol>
+        <li><strong>Base nula (V<sub>0</sub> = 0):</strong> a razão <em>r</em> é matematicamente indefinida (divisão por zero).</li>
+        <li><strong>Base negativa (V<sub>0</sub> &lt; 0):</strong> a fórmula algébrica direta inverte o sinal da variação. Exemplo: lucro passando de −100 para +50 produz (50 − (−100)) / (−100) = −1,50, o que gera interpretação absurda se lido como "queda de 150%".</li>
+      </ol>
+
+      <h3>2.2 Assimetria Multiplicativa</h3>
+      <p>Aplicar um aumento de <em>p</em> (<em>p</em> &gt; 0) seguido de uma queda de <em>p</em> (ou vice-versa) <strong>sempre</strong> produz perda líquida:</p>
+      <div class="math-block">
+        V<sub>2</sub> = V<sub>0</sub> · (1 + p)(1 − p) = V<sub>0</sub> · (1 − p²) &lt; V<sub>0</sub>
+      </div>
+      <p>Para recuperar exatamente o valor inicial V<sub>0</sub> após uma queda de magnitude <em>p</em> ∈ (0, 1), exige-se:</p>
+      <div class="math-block">
+        (1 − p)(1 + r<sub>rec</sub>) = 1 &nbsp;⟹&nbsp; r<sub>rec</sub> = p / (1 − p)
+      </div>
+
+      <h3>2.3 Encadeamento de Taxas e Desigualdade MA ≥ MG</h3>
+      <p>Dada uma sequência de <em>n</em> variações r<sub>1</sub>, r<sub>2</sub>, …, r<sub>n</sub> &gt; −1, o retorno acumulado composto e a taxa média composta efetiva (CAGR) são:</p>
+      <div class="math-block">
+        R<sub>acum</sub> = ∏<sub>t=1..n</sub> (1 + r<sub>t</sub>) − 1<br />
+        r̄<sub>G</sub> = (V<sub>n</sub> / V<sub>0</sub>)<sup>1/n</sup> − 1 = [∏<sub>t=1..n</sub> (1 + r<sub>t</sub>)]<sup>1/n</sup> − 1
+      </div>
+      <p>Pela desigualdade entre Média Aritmética e Média Geométrica (MA ≥ MG), sempre temos <code>r̄<sub>A</sub> ≥ r̄<sub>G</sub></code>. A diferença <code>r̄<sub>A</sub> − r̄<sub>G</sub> ≈ σ² / 2</code> é conhecida como <strong>arrasto de volatilidade</strong> (<em>volatility drag</em>).</p>
+
+      <h3>2.4 Retorno Logarítmico (Taxa Contínua)</h3>
+      <div class="math-block">
+        r<sub>log</sub> = ln(V<sub>1</sub> / V<sub>0</sub>) = ln(V<sub>1</sub>) − ln(V<sub>0</sub>) &nbsp;&nbsp;[para V<sub>0</sub>, V<sub>1</sub> &gt; 0]
+      </div>
+      <ul>
+        <li><strong>Aditividade temporal exata:</strong> ∑<sub>t=1..n</sub> ln(V<sub>t</sub> / V<sub>t−1</sub>) = ln(V<sub>n</sub> / V<sub>0</sub>).</li>
+        <li><strong>Simetria perfeita:</strong> queda de −δ seguida de alta de +δ em escala logarítmica soma exatamente zero.</li>
+        <li><strong>Aproximação linear (Taylor):</strong> ln(1 + r) = r − r²/2 + r³/3 − … ≈ r quando |r| é pequeno.</li>
+      </ul>
+
+      <h2>3. Pontos Percentuais (p.p.) vs. Variação Percentual (%)</h2>
+      <p>Quando a própria grandeza observada já é uma taxa (ex.: Taxa Selic passando de 10,50% para 12,25%):</p>
+      <ul>
+        <li><strong>Variação em pontos percentuais (diferença absoluta):</strong> 12,25 − 10,50 = <strong>+1,75 p.p.</strong> (ou +175 bps).</li>
+        <li><strong>Variação percentual relativa:</strong> (12,25 − 10,50) / 10,50 ≈ <strong>+16,67%</strong>.</li>
+      </ul>
+
+      <h2>4. Indicadores Atuais Baseados em Variação Percentual</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Domínio</th>
+              <th>Indicador</th>
+              <th>Definição Operacional</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Macroeconomia (BR)</td>
+              <td style="text-align:left;">IPCA / INPC (IBGE)</td>
+              <td style="text-align:left; white-space:normal;">Variação do índice de preços ao consumidor via fórmula de Laspeyres encadeada (mensal e 12 meses).</td>
+            </tr>
+            <tr>
+              <td>Política Monetária</td>
+              <td style="text-align:left;">Taxa Selic (BCB)</td>
+              <td style="text-align:left; white-space:normal;">Taxa básica de juros anualizada; ajustes medidos em p.p. ou pontos-base (bps).</td>
+            </tr>
+            <tr>
+              <td>Atividade Econômica</td>
+              <td style="text-align:left;">PIB / IBC-Br</td>
+              <td style="text-align:left; white-space:normal;">Variação real trimestre contra trimestre (QoQ) e ano contra ano (YoY).</td>
+            </tr>
+            <tr>
+              <td>Dados &amp; Produto</td>
+              <td style="text-align:left;">MoM, QoQ, YoY, YTD</td>
+              <td style="text-align:left; white-space:normal;">Taxas de crescimento comparativas por janela de calendário.</td>
+            </tr>
+            <tr>
+              <td>SaaS &amp; Assinaturas</td>
+              <td style="text-align:left;">Churn Rate</td>
+              <td style="text-align:left; white-space:normal;">Proporção de clientes ou receita recorrente (MRR) cancelada sobre a base inicial do período.</td>
+            </tr>
+            <tr>
+              <td>SaaS &amp; Assinaturas</td>
+              <td style="text-align:left;">GRR e NRR</td>
+              <td style="text-align:left; white-space:normal;">Retenção bruta (sem expansão, teto 100%) e retenção líquida (inclui expansão/upsell).</td>
+            </tr>
+            <tr>
+              <td>Bioestatística / Saúde</td>
+              <td style="text-align:left;">Taxa r e log₂FC</td>
+              <td style="text-align:left; white-space:normal;">Variação proporcional de incidência epidemiológica e razão logarítmica de expressão gênica.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </article>
+  </main>
+
+  <footer class="footer">
+    Módulo 1 — Variação Percentual | Apostila Formal | Rubens Vieira
+  </footer>
+</body>
+</html>

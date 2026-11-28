@@ -3,30 +3,48 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Teleprompter Studio | Módulo 1 - Variação Percentual</title>
+  <title>Teleprompter Studio | Módulo 1 — Variação Percentual</title>
   <meta name="description" content="Teleprompter client-side do Módulo 1 com sincronização bidirecional de slides, roteiro editável e telemetria de leitura." />
   <link rel="stylesheet" href="../assets/css/teleprompter.css" />
 </head>
 <body>
   <header class="tp-topbar">
     <div class="tp-brand">
-      <span class="tp-badge">MÓDULO 01 // TELEPROMPTER STUDIO</span>
+      <span class="tp-badge">TP // M01</span>
       <span id="liveSectionLabel" class="tp-section-live">Aguardando roteiro...</span>
     </div>
+
     <nav class="tp-actions" aria-label="Controles do teleprompter">
-      <button id="btnPlayPause" class="tp-btn tp-btn-primary" type="button" title="Iniciar/pausar (Espaço)">
-        <span id="playLabel">Iniciar (Espaço)</span>
-      </button>
-      <button id="btnResetTop" class="tp-btn" type="button" title="Voltar ao início (R)">Início</button>
-      <button id="btnMirrorQuick" class="tp-btn" type="button" title="Espelhar horizontalmente (M)">Espelhar</button>
-      <button id="btnVoiceAssist" class="tp-btn" type="button" title="Controle por voz opcional">Voz: Off</button>
-      <button id="btnChapters" class="tp-btn" type="button" aria-expanded="false" aria-controls="chaptersDrawer" title="Capítulos (C)">Capítulos</button>
-      <button id="btnSettings" class="tp-btn" type="button" aria-expanded="false" aria-controls="settingsDrawer" title="Configurações">Ajustes</button>
-      <button id="btnEditor" class="tp-btn" type="button" title="Editar roteiro (E)">Roteiro</button>
-      <button id="btnShortcuts" class="tp-btn" type="button" title="Atalhos (?)">Atalhos</button>
-      <a class="tp-btn" href="../slides.html">Slides</a>
-      <a class="tp-btn" href="../index.html">Laboratório</a>
-      <button id="btnFullscreen" class="tp-btn" type="button" title="Tela cheia (F)">Tela Cheia</button>
+      <div class="tp-cluster">
+        <button id="btnPlayPause" class="tp-btn tp-btn-primary" type="button" title="Iniciar/pausar (Espaço)">
+          <span id="playLabel">Iniciar</span>
+        </button>
+        <button id="btnResetTop" class="tp-btn tp-btn-icon" type="button" title="Voltar ao início (R)" aria-label="Voltar ao início">
+          <svg class="tp-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
+        </button>
+      </div>
+
+      <div class="tp-cluster">
+        <button id="btnChapters" class="tp-btn" type="button" aria-expanded="false" aria-controls="chaptersDrawer" title="Capítulos (C)">Capítulos</button>
+        <button id="btnEditor" class="tp-btn" type="button" title="Editar roteiro (E)">Roteiro</button>
+        <button id="btnSettings" class="tp-btn" type="button" aria-expanded="false" aria-controls="settingsDrawer" title="Configurações do estúdio">Ajustes</button>
+      </div>
+
+      <div class="tp-cluster">
+        <button id="btnMirrorQuick" class="tp-btn tp-btn-icon" type="button" title="Espelhar horizontalmente (M)" aria-label="Espelhar horizontalmente">
+          <svg class="tp-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18"/><path d="M8 7l-5 5 5 5V7z"/><path d="M16 7l5 5-5 5V7z"/></svg>
+        </button>
+        <button id="btnVoiceAssist" class="tp-btn" type="button" title="Controle por voz opcional">Voz: Off</button>
+        <button id="btnShortcuts" class="tp-btn tp-btn-icon" type="button" title="Atalhos de teclado (?)" aria-label="Atalhos de teclado">?</button>
+        <button id="btnFullscreen" class="tp-btn tp-btn-icon" type="button" title="Tela cheia (F)" aria-label="Tela cheia">
+          <svg class="tp-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3"/><path d="M21 8V5a2 2 0 0 0-2-2h-3"/><path d="M3 16v3a2 2 0 0 0 2 2h3"/><path d="M16 21h3a2 2 0 0 0 2-2v-3"/></svg>
+        </button>
+      </div>
+
+      <div class="tp-cluster tp-nav-cluster">
+        <a class="tp-btn" href="../slides.html" title="Abrir apresentação de slides">Slides</a>
+        <a class="tp-btn" href="../index.html" title="Voltar ao Laboratório OCR">Lab</a>
+      </div>
     </nav>
   </header>
 
@@ -83,7 +101,7 @@
         <button class="tp-btn" type="button" data-set-theme="oled">Estúdio OLED</button>
         <button class="tp-btn" type="button" data-set-theme="terminal">Terminal</button>
         <button class="tp-btn" type="button" data-set-theme="paper">Papel Diurno</button>
-        <button class="tp-btn" type="button" data-set-theme="amber">Ambar</button>
+        <button class="tp-btn" type="button" data-set-theme="amber">Âmbar</button>
       </div>
     </div>
 
@@ -99,7 +117,7 @@
       <label class="tp-label" for="fontFamilySelect">Fonte de leitura</label>
       <select id="fontFamilySelect">
         <option value="sans">Sans (Inter)</option>
-        <option value="mono">Monoespacada</option>
+        <option value="mono">Monoespaçada</option>
         <option value="serif">Serifada</option>
         <option value="readable">Alta legibilidade</option>
       </select>
@@ -110,7 +128,7 @@
       <input id="fontSizeRange" type="range" min="28" max="96" step="1" value="52" />
       <label class="tp-label" for="lineHeightRange">Altura da linha <strong id="lineHeightVal">1.55</strong></label>
       <input id="lineHeightRange" type="range" min="1.1" max="2.2" step="0.05" value="1.55" />
-      <label class="tp-label" for="letterSpacingRange">Espacamento <strong id="letterSpacingVal">0.010 em</strong></label>
+      <label class="tp-label" for="letterSpacingRange">Espaçamento <strong id="letterSpacingVal">0.010 em</strong></label>
       <input id="letterSpacingRange" type="range" min="-0.02" max="0.08" step="0.005" value="0.01" />
       <label class="tp-label" for="columnWidthRange">Largura da coluna <strong id="columnWidthVal">68%</strong></label>
       <input id="columnWidthRange" type="range" min="40" max="95" step="1" value="68" />
@@ -136,7 +154,7 @@
         <h2>Editor de Roteiro</h2>
         <button id="btnCloseEditor" class="tp-btn" type="button" aria-label="Fechar editor">Fechar</button>
       </div>
-      <p class="tp-section-live">Use <strong>### [TÍTULO — SLIDE N]</strong> para seções, <strong>[DEIXA]</strong> para instruções de câmera e <strong>**enfase**</strong> para destacar palavras faladas.</p>
+      <p class="tp-section-live">Use <strong>### [TÍTULO — SLIDE N]</strong> para seções, <strong>[DEIXA]</strong> para instruções de câmera e <strong>**ênfase**</strong> para destacar palavras faladas.</p>
       <label class="tp-label" for="scriptTextarea">Roteiro em Markdown</label>
       <textarea id="scriptTextarea" spellcheck="false"></textarea>
       <div class="tp-actions">
@@ -157,8 +175,8 @@
       </div>
       <div class="tp-shortcuts-grid">
         <div class="tp-shortcut-item"><span>Iniciar / pausar</span><span class="tp-kbd">Espaço</span></div>
-        <div class="tp-shortcut-item"><span>Velocidade + / -</span><span class="tp-kbd">↑ / ↓</span></div>
-        <div class="tp-shortcut-item"><span>Fonte + / -</span><span class="tp-kbd">] / [</span></div>
+        <div class="tp-shortcut-item"><span>Velocidade + / −</span><span class="tp-kbd">↑ / ↓</span></div>
+        <div class="tp-shortcut-item"><span>Fonte + / −</span><span class="tp-kbd">] / [</span></div>
         <div class="tp-shortcut-item"><span>Voltar ao topo</span><span class="tp-kbd">R</span></div>
         <div class="tp-shortcut-item"><span>Espelhar horizontal</span><span class="tp-kbd">M</span></div>
         <div class="tp-shortcut-item"><span>Linha guia</span><span class="tp-kbd">G</span></div>

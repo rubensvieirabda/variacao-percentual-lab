@@ -6,6 +6,7 @@
  */
 
 import {
+  escapeHtml,
   parseTeleprompterScript,
   formatDuration,
   estimateWpm
@@ -168,6 +169,8 @@ function showToast(msg) {
 
 /* ==================== RENDERIZAÇÃO DO ROTEIRO ==================== */
 function renderScript() {
+  state.lastActiveSectionId = null;
+  state.lastActiveSlide = null;
   state.parsed = parseTeleprompterScript(state.rawScript);
   const { blocks, sections } = state.parsed;
 
@@ -201,7 +204,7 @@ function renderScript() {
     return `
       <li>
         <button class="tp-chapter-btn" type="button" data-jump-section="${sec.id}" data-jump-slide="${sec.slideNumber ?? ''}">
-          <span>${sec.title}</span>
+          <span>${escapeHtml(sec.title)}</span>
           <strong>${badge}</strong>
         </button>
       </li>
@@ -364,7 +367,7 @@ function startPlaybackNow() {
   state.isPlaying = true;
   state.lastFrameTs = 0;
   state.scrollFloat = els.scroller.scrollTop;
-  els.playLabel.textContent = 'Pausar (Espaço)';
+  els.playLabel.textContent = 'Pausar';
   els.btnPlayPause.classList.remove('tp-btn-primary');
   els.btnPlayPause.classList.add('tp-btn-active');
   scheduleHudHide();
@@ -406,7 +409,7 @@ function pausePlayback(reason = null) {
   state.isPlaying = false;
   state.isCountingDown = false;
   els.countdownOverlay.hidden = true;
-  els.playLabel.textContent = 'Iniciar (Espaço)';
+  els.playLabel.textContent = 'Iniciar';
   els.btnPlayPause.classList.add('tp-btn-primary');
   els.btnPlayPause.classList.remove('tp-btn-active');
   els.body.classList.remove('hud-hidden');
@@ -425,7 +428,10 @@ function togglePlayback() {
 function jumpToElement(el) {
   if (!el) return;
   const guideOffset = (window.innerHeight * state.settings.guidePos) / 100;
-  const targetTop = Math.max(0, el.offsetTop - guideOffset + 12);
+  const scrollerRect = els.scroller.getBoundingClientRect();
+  const elRect = el.getBoundingClientRect();
+  const absoluteTop = elRect.top - scrollerRect.top + els.scroller.scrollTop;
+  const targetTop = Math.max(0, absoluteTop - guideOffset + 12);
   els.scroller.scrollTop = targetTop;
   state.scrollFloat = targetTop;
   updateTelemetry();
@@ -675,6 +681,19 @@ els.importScriptInput.addEventListener('change', (e) => {
     showToast(`Arquivo "${file.name}" carregado no editor. Clique em Aplicar Roteiro.`);
   };
   reader.readAsText(file, 'utf-8');
+  e.target.value = '';
+});
+
+els.editorModal.addEventListener('click', (e) => {
+  if (e.target === els.editorModal) {
+    els.editorModal.hidden = true;
+  }
+});
+
+els.shortcutsModal.addEventListener('click', (e) => {
+  if (e.target === els.shortcutsModal) {
+    els.shortcutsModal.hidden = true;
+  }
 });
 
 els.btnExportScript.addEventListener('click', () => {

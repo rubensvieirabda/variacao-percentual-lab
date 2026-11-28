@@ -3,19 +3,20 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Slides | Módulo 1 - Variação Percentual</title>
+  <title>Slides | Módulo 1 — Variação Percentual</title>
   <link rel="stylesheet" href="./assets/css/style.css" />
 </head>
 <body class="deck-body">
   <header class="topbar">
     <div class="brand">
-      <span class="brand-tag">APRESENTAÇÃO DE AULA // MÓDULO 01</span>
-      <span class="brand-title">Variação Percentual: História, Rigor Matemático, Indicadores e OCR</span>
+      <span class="brand-tag">MÓDULO 01</span>
+      <span class="brand-title">Apresentação — Variação Percentual</span>
     </div>
-    <nav class="nav-links">
-      <a class="btn btn-primary" href="./index.html">Ir para Laboratório OCR</a>
-      <a class="btn" href="./teleprompter.html">Teleprompter Studio</a>
-      <a class="btn" href="./FUNDAMENTAÇÃO_MATEMÁTICA.md">Apostila Formal</a>
+    <nav class="nav-links" aria-label="Navegação do módulo">
+      <a class="nav-pill" href="./index.html">Laboratório</a>
+      <a class="nav-pill active" href="./slides.html" aria-current="page">Slides</a>
+      <a class="nav-pill" href="./teleprompter.html">Teleprompter</a>
+      <a class="nav-pill" href="./apostila.html">Apostila</a>
     </nav>
   </header>
 
@@ -23,32 +24,32 @@
     <div id="progressBar" class="progress-fill"></div>
   </div>
 
-  <main class="deck-stage">
+  <main class="deck-stage" id="deckStage">
     <!-- SLIDE 1 -->
-    <section class="slide active" data-note="Apresente o objetivo da aula: sair do cálculo mecanico de regra de três para o domínio rigoroso de taxas de variação em economia, negócios e ciência de dados.">
+    <section class="slide active" data-note="Apresente o objetivo da aula: sair do cálculo mecânico de regra de três para o domínio rigoroso de taxas de variação em economia, negócios e ciência de dados.">
       <span class="slide-kicker">MÓDULO 1 // FUNDAMENTOS QUANTITATIVOS</span>
       <h1>Variação Percentual: A Taxa de Aumento e Queda</h1>
       <p>Da matemática mercantil renascentista ao monitoramento moderno de inflação (IPCA), política monetária (Selic), retenção em SaaS (Churn/NRR) e séries temporais.</p>
-      <div class="fórmula-box">r = (V_t - V_{t-1}) / V_{t-1} = (V_t / V_{t-1}) - 1   [para V_{t-1} &gt; 0]</div>
-      <p class="panel-sub">Use as setas do teclado para navegar | Tecla N: notas do instrutor | Tecla F: tela cheia</p>
+      <div class="formula-box">r = (V<sub>t</sub> − V<sub>t−1</sub>) / V<sub>t−1</sub> = (V<sub>t</sub> / V<sub>t−1</sub>) − 1 &nbsp;&nbsp;[para V<sub>t−1</sub> &gt; 0]</div>
+      <p class="panel-sub">Setas do teclado ou clique nos pontos abaixo para navegar | N: notas | F: tela cheia</p>
     </section>
 
     <!-- SLIDE 2 -->
     <section class="slide" data-note="Mostre que a notação % não nasceu pronta: evoluiu de abreviaturas manuscritas de 'per cento' (p 100 -> p c° -> 0/0 -> %).">
-      <span class="slide-kicker">1.1 // ORIGEM HISTORICA E EPISTEMOLOGIA</span>
+      <span class="slide-kicker">1.1 // ORIGEM HISTÓRICA E EPISTEMOLOGIA</span>
       <h2>De onde veio a Porcentagem e a Variação Percentual?</h2>
       <div class="slide-cols">
         <div class="slide-card">
-          <h3>Comercio Europeu (Sec. XV - XVI)</h3>
+          <h3>Comércio Europeu (Séc. XV – XVI)</h3>
           <p>Mercadores italianos precisavam padronizar juros, descontos, câmbio e margens em base 100. A expressão <strong>per cento</strong> ("por cem") evoluiu em manuscritos contábeis para o símbolo <strong>%</strong>.</p>
         </div>
         <div class="slide-card">
           <h3>Formalização Contábil e Financeira</h3>
-          <p><strong>Luca Pacioli</strong> (<em>Summa de aritmética</em>, 1494) sistematizou o cálculo mercantil e a partida dobrada. <strong>Simon Stevin</strong> (1585) difundiu as frações decimais e tabelas de juros compostos.</p>
+          <p><strong>Luca Pacioli</strong> (<em>Summa de arithmetica</em>, 1494) sistematizou o cálculo mercantil e a partida dobrada. <strong>Simon Stevin</strong> (1585) difundiu as frações decimais e tabelas de juros compostos.</p>
         </div>
         <div class="slide-card">
           <h3>Comparação Intertemporal</h3>
-          <p>Ao comparar dois instantes (<em>t-1</em> e <em>t</em>), surge a variação relativa: medir mudanca proporcional de forma independente da unidade de escala (reais, usuarios ou casos).</p>
+          <p>Ao comparar dois instantes (<em>t−1</em> e <em>t</em>), surge a variação relativa: medir mudança proporcional de forma independente da unidade de escala (reais, usuários ou casos).</p>
         </div>
       </div>
     </section>
@@ -57,25 +58,25 @@
     <section class="slide" data-note="Enfatize a diferença entre variação absoluta (mesma unidade dos dados) e relativa (adimensional). Cite explicitamente a restrição de domínio V0 != 0.">
       <span class="slide-kicker">1.2 // DEFINIÇÃO FORMAL E FATOR MULTIPLICATIVO</span>
       <h2>Anatomia da Fórmula e Condições de Domínio</h2>
-      <div class="fórmula-box">
-        Delta V = V_1 - V_0   (variação absoluta)<br/>
-        r = (V_1 - V_0) / V_0   (taxa relativa, exige V_0 != 0)<br/>
-        F = 1 + r = V_1 / V_0   (fator multiplicativo)
+      <div class="formula-box">
+        ΔV = V<sub>1</sub> − V<sub>0</sub> &nbsp;&nbsp;(variação absoluta)<br />
+        r = (V<sub>1</sub> − V<sub>0</sub>) / V<sub>0</sub> &nbsp;&nbsp;(taxa relativa, exige V<sub>0</sub> ≠ 0)<br />
+        F = 1 + r = V<sub>1</sub> / V<sub>0</sub> &nbsp;&nbsp;(fator multiplicativo)
       </div>
       <ul>
         <li><strong>Invariância de Escala:</strong> passar de 10 para 12 e de 10.000 para 12.000 gera o mesmo fator F = 1,20 (+20%).</li>
-        <li><strong>Fronteira do Domínio (V_0 = 0):</strong> divisão por zero e indefinida. Em lançamentos de produto (0 para 50 clientes), reporte crescimento absoluto ou use base de comparação alternativa.</li>
-        <li><strong>Base Negativa (V_0 &lt; 0):</strong> lucro passando de -100 para +50 exige cautela; a fórmula algébrica pura inverte o sinal.</li>
+        <li><strong>Fronteira do Domínio (V<sub>0</sub> = 0):</strong> divisão por zero é indefinida. Em lançamentos de produto (0 para 50 clientes), reporte crescimento absoluto ou use base alternativa.</li>
+        <li><strong>Base Negativa (V<sub>0</sub> &lt; 0):</strong> lucro passando de −100 para +50 exige cautela; a fórmula algébrica pura inverte o sinal.</li>
       </ul>
     </section>
 
     <!-- SLIDE 4 -->
-    <section class="slide" data-note="Esta e a armadilha mais frequente em negócios e finanças. Prove no quadro que (1+r)(1-r) = 1 - r^2 < 1 para todo r != 0.">
+    <section class="slide" data-note="Esta é a armadilha mais frequente em negócios e finanças. Prove no quadro que (1+r)(1-r) = 1 - r^2 < 1 para todo r != 0.">
       <span class="slide-kicker">1.3 // RIGOR MATEMÁTICO: ASSIMETRIA MULTIPLICATIVA</span>
       <h2>Por que cair 50% e subir 50% NÃO devolve o capital?</h2>
-      <div class="fórmula-box">
-        V_final = V_0 * (1 - r) * (1 + r) = V_0 * (1 - r^2) &lt; V_0<br/>
-        Recuperação exata apos queda p:   r_rec = p / (1 - p)
+      <div class="formula-box">
+        V<sub>final</sub> = V<sub>0</sub> · (1 − r) · (1 + r) = V<sub>0</sub> · (1 − r²) &lt; V<sub>0</sub><br />
+        Recuperação exata após queda p: &nbsp;r<sub>rec</sub> = p / (1 − p)
       </div>
       <div class="slide-cols">
         <div class="slide-card">
@@ -84,42 +85,42 @@
         </div>
         <div class="slide-card">
           <h3>Tabela de Recuperação</h3>
-          <p>-10% exige +11,11% | -20% exige +25,00% | -50% exige +100,00% | -80% exige +400,00%.</p>
+          <p>−10% exige +11,11% | −20% exige +25,00% | −50% exige +100,00% | −80% exige +400,00%.</p>
         </div>
       </div>
     </section>
 
     <!-- SLIDE 5 -->
-    <section class="slide" data-note="Diferencie claramente pontos percentuais de variação percentual. Erro recorrente em telejornais e relatorios executivos.">
-      <span class="slide-kicker">1.4 // ARMADILHAS ESTATÍSTICAS EM RELATORIOS</span>
+    <section class="slide" data-note="Diferencie claramente pontos percentuais de variação percentual. Erro recorrente em telejornais e relatórios executivos.">
+      <span class="slide-kicker">1.4 // ARMADILHAS ESTATÍSTICAS EM RELATÓRIOS</span>
       <h2>Pontos Percentuais (p.p.) vs. Variação Relativa (%)</h2>
       <div class="slide-cols">
         <div class="slide-card">
-          <h3>Caso Selic (10,50% -&gt; 12,25%)</h3>
+          <h3>Caso Selic (10,50% → 12,25%)</h3>
           <p><strong>Diferença absoluta:</strong> +1,75 pontos percentuais (p.p.).</p>
-          <p><strong>Variação relativa:</strong> (12,25 - 10,50) / 10,50 = <strong>+16,67%</strong> de aumento no juro nominal.</p>
+          <p><strong>Variação relativa:</strong> (12,25 − 10,50) / 10,50 = <strong>+16,67%</strong> de aumento no juro nominal.</p>
         </div>
         <div class="slide-card">
           <h3>Encadeamento (Nunca Some Taxas!)</h3>
           <p>Três meses de inflação de +10% não acumulam 30%.</p>
-          <p>Fator composto: (1,10)^3 - 1 = <strong>+33,10%</strong>. A diferença (+3,10 p.p.) e o efeito dos juros sobre juros.</p>
+          <p>Fator composto: (1,10)³ − 1 = <strong>+33,10%</strong>. A diferença (+3,10 p.p.) é o efeito dos juros sobre juros.</p>
         </div>
       </div>
     </section>
 
     <!-- SLIDE 6 -->
-    <section class="slide" data-note="Conecte a matemática básica ao cálculo diferencial e a econometria moderna: log-retorno resolve a assimetria e permite soma temporal exata.">
+    <section class="slide" data-note="Conecte a matemática básica ao cálculo diferencial e à econometria moderna: log-retorno resolve a assimetria e permite soma temporal exata.">
       <span class="slide-kicker">1.5 // PONTE PARA ESTATÍSTICA E ECONOMETRIA</span>
       <h2>Média Geométrica (CAGR) e Log-Retorno Contínuo</h2>
-      <div class="fórmula-box">
-        CAGR = (V_n / V_0)^(1/n) - 1   (Média Geométrica dos fatores)<br/>
-        r_log = ln(V_t / V_{t-1}) = ln(V_t) - ln(V_{t-1})
+      <div class="formula-box">
+        CAGR = (V<sub>n</sub> / V<sub>0</sub>)<sup>1/n</sup> − 1 &nbsp;&nbsp;(Média Geométrica dos fatores)<br />
+        r<sub>log</sub> = ln(V<sub>t</sub> / V<sub>t−1</sub>) = ln(V<sub>t</sub>) − ln(V<sub>t−1</sub>)
       </div>
       <ul>
-        <li><strong>Desigualdade MA &gt;= MG:</strong> a média aritmética das taxas superestima o crescimento real sempre que há volatilidade (<em>volatility drag</em> aproximado por sigma^2 / 2).</li>
-        <li><strong>Aditividade Temporal do Log-Retorno:</strong> r_log(0-&gt;n) = soma dos r_log individuais.</li>
-        <li><strong>Simetria Exata:</strong> ln(50/100) = -0,6931 e ln(100/50) = +0,6931 (soma zero).</li>
-        <li><strong>Aproximação Linear (Taylor):</strong> para |r| pequeno (&lt; 5%), ln(1 + r) ~ r.</li>
+        <li><strong>Desigualdade MA ≥ MG:</strong> a média aritmética das taxas superestima o crescimento real sempre que há volatilidade (<em>volatility drag</em> ≈ σ² / 2).</li>
+        <li><strong>Aditividade Temporal do Log-Retorno:</strong> r<sub>log</sub>(0→n) = soma dos r<sub>log</sub> individuais.</li>
+        <li><strong>Simetria Exata:</strong> ln(50/100) = −0,6931 e ln(100/50) = +0,6931 (soma zero).</li>
+        <li><strong>Aproximação Linear (Taylor):</strong> para |r| pequeno (&lt; 5%), ln(1 + r) ≈ r.</li>
       </ul>
     </section>
 
@@ -138,31 +139,31 @@
           <h3>Produto e Empresas de Dados</h3>
           <p><strong>MoM / QoQ / YoY / YTD:</strong> comparações mensais, trimestrais, anuais e acumuladas no ano.</p>
           <p><strong>Churn Rate:</strong> perda proporcional de clientes ou receita (MRR).</p>
-          <p><strong>GRR e NRR:</strong> retenção bruta (&lt;=100%) e líquida (inclui expansão/upsell).</p>
+          <p><strong>GRR e NRR:</strong> retenção bruta (≤100%) e líquida (inclui expansão/upsell).</p>
         </div>
         <div class="slide-card">
           <h3>Ciência e Epidemiologia</h3>
           <p><strong>Taxa de Crescimento r:</strong> variação proporcional de casos/população por janela.</p>
-          <p><strong>Variação de Expressão (Fold-Change / log2FC):</strong> mesma álgebra multiplicativa aplicada a bioinformática.</p>
+          <p><strong>Fold-Change / log₂FC:</strong> mesma álgebra multiplicativa aplicada à bioinformática.</p>
         </div>
       </div>
     </section>
 
     <!-- SLIDE 8 -->
-    <section class="slide" data-note="Apresente as referências historicas e teoricas para embasar cientificamente o módulo sem lacunas.">
+    <section class="slide" data-note="Apresente as referências históricas e teóricas para embasar cientificamente o módulo sem lacunas.">
       <span class="slide-kicker">1.7 // GRANDES REFERÊNCIAS E TEORIAS ENVOLVIDAS</span>
       <h2>Fundamentos Teóricos e Autores de Referência</h2>
       <div class="slide-cols">
         <div class="slide-card">
           <h3>Álgebra Mercantil e Cálculo</h3>
           <p><strong>Luca Pacioli (1494):</strong> contabilidade e matemática comercial.</p>
-          <p><strong>Jacob Bernoulli (1683) &amp; Leonhard Euler:</strong> capitalização continua e descoberta da constante <em>e</em>.</p>
+          <p><strong>Jacob Bernoulli (1683) &amp; Leonhard Euler:</strong> capitalização contínua e descoberta da constante <em>e</em>.</p>
         </div>
         <div class="slide-card">
           <h3>Teoria dos Números-Índices</h3>
           <p><strong>Étienne Laspeyres (1871):</strong> pesos na base inicial (base do IPCA).</p>
           <p><strong>Hermann Paasche (1874):</strong> pesos no período corrente.</p>
-          <p><strong>Irving Fisher (1922):</strong> <em>The Making of Index Numbers</em> e o Índice Ideal (média geométrica de Laspeyres e Paasche).</p>
+          <p><strong>Irving Fisher (1922):</strong> <em>The Making of Index Numbers</em> e o Índice Ideal.</p>
         </div>
         <div class="slide-card">
           <h3>Séries Temporais e Dados</h3>
@@ -176,13 +177,13 @@
     <section class="slide" data-note="Explique a arquitetura do laboratório ao vivo: como uma folha manuscrita vira série temporal analisada em segundos no navegador, sem servidor.">
       <span class="slide-kicker">1.8 // PRÁTICA AO VIVO NO GITHUB PAGES</span>
       <h2>Do Manuscrito em Papel ao Cálculo Rigoroso via JS</h2>
-      <div class="fórmula-box">
-        [Papel / Câmera] -&gt; [Canvas Luminância + Integral Image + Bradley-Roth] -&gt; [Tesseract.js WASM] -&gt; [Parser pt-BR] -&gt; [Motor Matemático]
+      <div class="formula-box">
+        [Papel / Câmera] → [Canvas Luminância + Bradley-Roth] → [Tesseract.js WASM] → [Parser pt-BR] → [Motor Matemático]
       </div>
       <ul>
         <li><strong>100% Client-Side:</strong> roda em hospedagem estática (GitHub Pages), custo zero e privacidade total das fotos.</li>
-        <li><strong>Visão Computacional Leve:</strong> binarização adaptativa local em <em>O(W * H)</em> elimina sombras de caderno sem precisar baixar OpenCV.js (~10 MB).</li>
-        <li><strong>Human-in-the-Loop:</strong> a turma revisa o dado extraido antes da inferência, reforçando a cultura de auditoria de dados.</li>
+        <li><strong>Visão Computacional Leve:</strong> binarização adaptativa local em <em>O(W · H)</em> elimina sombras sem precisar baixar OpenCV.js (~10 MB).</li>
+        <li><strong>Human-in-the-Loop:</strong> a turma revisa o dado extraído antes da inferência, reforçando a cultura de auditoria de dados.</li>
       </ul>
       <div style="margin-top:1.2rem;">
         <a class="btn btn-primary" href="./index.html">Abrir Laboratório OCR Interativo Agora</a>
@@ -193,13 +194,14 @@
   <div id="speakerNotes" class="speaker-notes" hidden></div>
 
   <footer class="deck-controls">
-    <button id="btnPrev" class="btn" type="button">Anterior</button>
-    <div>
+    <button id="btnPrev" class="btn" type="button">← Anterior</button>
+    <div class="deck-center">
       <span id="slideCounter">01 / 09</span>
-      <button id="btnNotes" class="btn" type="button" style="margin-left:0.75rem;">Notas (N)</button>
-      <button id="btnFullscreen" class="btn" type="button">Tela Cheia (F)</button>
+      <div id="slideDots" class="slide-dots" aria-label="Selecionar slide"></div>
+      <button id="btnNotes" class="btn btn-sm" type="button" aria-pressed="false">Notas (N)</button>
+      <button id="btnFullscreen" class="btn btn-sm" type="button">Tela Cheia (F)</button>
     </div>
-    <button id="btnNext" class="btn btn-primary" type="button">Próximo</button>
+    <button id="btnNext" class="btn btn-primary" type="button">Próximo →</button>
   </footer>
 
   <script type="module" src="./assets/js/ui/slides.js"></script>

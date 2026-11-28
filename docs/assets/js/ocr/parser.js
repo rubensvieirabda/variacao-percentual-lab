@@ -16,9 +16,13 @@ export function repairNumericToken(token) {
   const digitCount = (clean.match(/\d/g) || []).length;
   if (digitCount === 0) return clean;
 
-  // Só corrige letras ambíguas se o token for majoritariamente numérico/pontuação
-  const alphaLetters = (clean.match(/[A-Za-z]/g) || []).length;
-  if (alphaLetters > digitCount) return clean;
+  // Não altera tokens com palavras reais (letras não-ambíguas ou sequência de minúsculas como "Sob1")
+  const allAlpha = clean.match(/[A-Za-z]/g) || [];
+  const nonAmbiguousAlpha = allAlpha.filter((ch) => !/[OoQqIlSsZzBb]/.test(ch)).length;
+  if (nonAmbiguousAlpha > 0 || /[a-z]{2,}/.test(clean)) return clean;
+
+  const alphaLetters = allAlpha.length;
+  if (alphaLetters > digitCount && !/^\d[\d.,OIlSZB]*$/.test(clean)) return clean;
 
   return clean
     .replace(/[OoQq]/g, '0')
@@ -106,8 +110,8 @@ export function extractSeriesFromText(rawText) {
     // Ignora linhas de cabecalho sem nenhum digito
     if (!/\d/.test(line)) continue;
 
-    // Caso 1: Formato "Rótulo: Valor" ou "Rótulo = Valor" ou "Rótulo - Valor"
-    const labeledMatch = line.match(/^([A-Za-zÀ-ÿ0-9/_\s]{1,24})\s*[:=]\s*(.+)$/);
+    // Caso 1: Formato "Rótulo: Valor", "Rótulo = Valor" ou "Rótulo - Valor"
+    const labeledMatch = line.match(/^([A-Za-zÀ-ÿ][A-Za-zÀ-ÿ0-9/_\s]{0,23}?)\s*(?:[:=]|\s+-\s+)\s*(.+)$/);
     if (labeledMatch && !line.includes('|')) {
       const label = labeledMatch[1].trim();
       const rhsTokens = labeledMatch[2].match(/[+-]?\d[\d.,OoIlSsBbZz]*/g) || [];

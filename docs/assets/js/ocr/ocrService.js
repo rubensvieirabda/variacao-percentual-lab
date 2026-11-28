@@ -15,9 +15,23 @@ function loadTesseractScript(timeoutMs = 15000) {
   return new Promise((resolve, reject) => {
     const existing = document.querySelector(`script[src="${TESSERACT_CDN}"]`);
     if (existing) {
-      existing.addEventListener('load', () => resolve(window.Tesseract));
-      existing.addEventListener('error', () => reject(new Error('Falha ao carregar Tesseract.js via CDN.')));
-      return;
+      if (existing.dataset.failed === 'true') {
+        existing.remove();
+      } else {
+        const timer = setTimeout(() => {
+          reject(new Error('Timeout ao aguardar carregamento do Tesseract.js.'));
+        }, timeoutMs);
+        existing.addEventListener('load', () => {
+          clearTimeout(timer);
+          resolve(window.Tesseract);
+        }, { once: true });
+        existing.addEventListener('error', () => {
+          clearTimeout(timer);
+          existing.remove();
+          reject(new Error('Falha ao carregar Tesseract.js via CDN.'));
+        }, { once: true });
+        return;
+      }
     }
 
     const script = document.createElement('script');
@@ -25,6 +39,8 @@ function loadTesseractScript(timeoutMs = 15000) {
     script.async = true;
 
     const timer = setTimeout(() => {
+      script.dataset.failed = 'true';
+      script.remove();
       reject(new Error('Timeout ao baixar biblioteca Tesseract.js. Verifique sua conexão.'));
     }, timeoutMs);
 
@@ -34,6 +50,8 @@ function loadTesseractScript(timeoutMs = 15000) {
     };
     script.onerror = () => {
       clearTimeout(timer);
+      script.dataset.failed = 'true';
+      script.remove();
       reject(new Error('Não foi possível carregar Tesseract.js a partir da CDN.'));
     };
 
@@ -72,24 +90,47 @@ async function getWorker(lang, onProgress) {
   return workerInstance;
 }
 
+function cropCanvasRegion(sourceCanvas, x, y, w, h) {
+  const c = document.createElement('canvas');
+  c.width = Math.max(16, Math.round(w));
+  c.height = Math.max(16, Math.round(h));
+  const ctx = c.getContext('2d');
+  ctx.fillStyle = '#ffffff';
+  ctx.fillRect(0, 0, c.width, c.height);
+  ctx.drawImage(sourceCanvas, x, y, w, h, 0, 0, c.width, c.height);
+  return c;
+}
+
 /**
  * Executa OCR sobre um Canvas pre-processado pelo pipeline de Visão Computacional.
+ * Suporta divisão automática em 2 colunas (ex.: ficha A-N-D-V | Cálculos).
  *
  * @param {HTMLCanvasElement} canvas
  * @param {object} options
- * @returns {Promise<{text: string, confidence: number, elapsedMs: number}>}
+ * @returns {Promise<{text: string, leftText?: string, rightText?: string, confidence: number, elapsedMs: number}>}
  */
 export async function recognizeManuscript(canvas, options = {}) {
   const {
     lang = 'por',
     numericOnly = false,
     psm = '6', // 6 = Assume a single uniform block of text
+    splitX = null,
     timeoutMs = 45000,
     onProgress = null
   } = options;
 
   const startedAt = performance.now();
-  const worker = await getWorker(lang, onProgress);
+  const useTwoColumns = Number.isFinite(splitX) && splitX > 48 && splitX < canvas.width - 48;
+
+  let activePart = 0;
+  const worker = await getWorker(lang, (info) => {
+    if (typeof onProgress === 'function') {
+      const scaledProgress = useTwoColumns
+        ? (activePart * 0.5) + (info.progress * 0.5)
+        : info.progress;
+      onProgress({ status: info.status, progress: scaledProgress });
+    }
+  });
 
   const params = {
     tessedit_pageseg_mode: String(psm)
@@ -103,19 +144,61 @@ export async function recognizeManuscript(canvas, options = {}) {
 
   await worker.setParameters(params);
 
-  const recognitionPromise = worker.recognize(canvas);
-  const timeoutPromise = new Promise((_, reject) =>
-    setTimeout(() => reject(new Error('Tempo limite de OCR excedido. Tente recortar uma regiao menor da folha.')), timeoutMs)
-  );
+  let timeoutId = null;
+  const runJob = async () => {
+    if (!useTwoColumns) {
+      const res = await worker.recognize(canvas);
+      return {
+        text: res.data.text || '',
+        confidence: Math.round(res.data.confidence || 0)
+      };
+    }
 
-  const result = await Promise.race([recognitionPromise, timeoutPromise]);
-  const elapsedMs = Math.round(performance.now() - startedAt);
+    const margin = 8;
+    const leftCanvas = cropCanvasRegion(canvas, 0, 0, Math.max(16, splitX - margin), canvas.height);
+    const rightCanvas = cropCanvasRegion(
+      canvas,
+      Math.min(canvas.width - 16, splitX + margin),
+      0,
+      Math.max(16, canvas.width - (splitX + margin)),
+      canvas.height
+    );
 
-  return {
-    text: result.data.text || '',
-    confidence: Math.round(result.data.confidence || 0),
-    elapsedMs
+    activePart = 0;
+    const leftRes = await worker.recognize(leftCanvas);
+    activePart = 1;
+    const rightRes = await worker.recognize(rightCanvas);
+
+    const leftText = (leftRes.data.text || '').trim();
+    const rightText = (rightRes.data.text || '').trim();
+    const avgConf = Math.round(((leftRes.data.confidence || 0) + (rightRes.data.confidence || 0)) / 2);
+
+    return {
+      text: [leftText, rightText].filter(Boolean).join('\n'),
+      leftText,
+      rightText,
+      confidence: avgConf
+    };
   };
+
+  const timeoutPromise = new Promise((_, reject) => {
+    timeoutId = setTimeout(async () => {
+      await disposeOcrWorker().catch(() => {});
+      reject(new Error('Tempo limite de OCR excedido. Tente recortar uma região menor da folha.'));
+    }, timeoutMs);
+  });
+
+  try {
+    const out = await Promise.race([runJob(), timeoutPromise]);
+    const elapsedMs = Math.round(performance.now() - startedAt);
+
+    return {
+      ...out,
+      elapsedMs
+    };
+  } finally {
+    clearTimeout(timeoutId);
+  }
 }
 
 export async function disposeOcrWorker() {

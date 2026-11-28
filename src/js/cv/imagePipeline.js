@@ -177,6 +177,75 @@ export function dilateInk(binary, width, height) {
 }
 
 /**
+ * Suprime pautas horizontais longas de caderno sem apagar traços verticais ou sinais ("-", "=").
+ * Só limpa segmentos horizontais contínuos >= 28% da largura quando não há tinta logo acima/abaixo.
+ */
+export function suppressNotebookLines(binary, width, height) {
+  const out = new Uint8Array(binary);
+  const minRun = Math.max(80, Math.floor(width * 0.28));
+
+  for (let y = 2; y < height - 2; y++) {
+    const row = y * width;
+    let x = 0;
+    while (x < width) {
+      if (binary[row + x] === 0) {
+        const start = x;
+        while (x < width && binary[row + x] === 0) x++;
+        if (x - start >= minRun) {
+          for (let k = start; k < x; k++) {
+            const above = binary[(y - 2) * width + k];
+            const below = binary[(y + 2) * width + k];
+            if (above === 255 && below === 255) {
+              out[row + k] = 255;
+            }
+          }
+        }
+      } else {
+        x++;
+      }
+    }
+  }
+  return out;
+}
+
+/**
+ * Detecta um divisor vertical de duas colunas (ex.: traço "|" no meio da folha).
+ * Retorna { splitX, coverage } ou null.
+ */
+export function detectVerticalColumnSplit(binary, width, height) {
+  const xMin = Math.floor(width * 0.25);
+  const xMax = Math.floor(width * 0.68);
+  const yStart = Math.floor(height * 0.12);
+  const yEnd = Math.floor(height * 0.85);
+  const spanY = Math.max(1, yEnd - yStart);
+
+  let bestX = -1;
+  let bestCov = 0;
+
+  for (let x = xMin; x <= xMax; x += 2) {
+    let hits = 0;
+    for (let y = yStart; y < yEnd; y++) {
+      const row = y * width;
+      let found = false;
+      for (let dx = -4; dx <= 4; dx++) {
+        if (binary[row + x + dx] === 0) {
+          found = true;
+          break;
+        }
+      }
+      if (found) hits++;
+    }
+    const cov = hits / spanY;
+    if (cov > bestCov) {
+      bestCov = cov;
+      bestX = x;
+    }
+  }
+
+  return bestCov >= 0.34 ? { splitX: bestX, coverage: bestCov } : null;
+}
+
+/**
  * Escreve buffer binario/cinza de volta em ImageData RGBA para renderização no Canvas.
  */
 export function grayToImageData(gray, width, height) {
@@ -205,6 +274,7 @@ export function preprocessManuscript(source, targetCanvas, options = {}) {
     windowRatio = 0.045,
     denoise = true,
     thickenStrokes = false,
+    removeLines = true,
     roi = null // { x, y, w, h } normalizado em [0, 1]
   } = options;
 
@@ -232,12 +302,17 @@ export function preprocessManuscript(source, targetCanvas, options = {}) {
   const normalized = stretchContrast(gray);
   let processed = adaptiveThresholdBradley(normalized, width, height, windowRatio, sensitivity);
 
+  if (removeLines) {
+    processed = suppressNotebookLines(processed, width, height);
+  }
   if (denoise) {
     processed = removeIsolatedNoise(processed, width, height, 2);
   }
   if (thickenStrokes) {
     processed = dilateInk(processed, width, height);
   }
+
+  const columnSplit = detectVerticalColumnSplit(processed, width, height);
 
   const outData = grayToImageData(processed, width, height);
   ctx.putImageData(outData, 0, 0);
@@ -253,12 +328,15 @@ export function preprocessManuscript(source, targetCanvas, options = {}) {
     width,
     height,
     inkRatio,
+    columnSplit,
     qualityHint:
       inkRatio < 0.005
         ? 'Pouca tinta detectada: reduza a sensibilidade ou aproxime a folha.'
         : inkRatio > 0.35
           ? 'Excesso de ruído/sombra: aumente a sensibilidade ou melhore a iluminação.'
-          : 'Contraste de tinta adequado para OCR.'
+          : columnSplit
+            ? 'Contraste adequado | 2 colunas detectadas.'
+            : 'Contraste de tinta adequado para OCR.'
   };
 }
 
@@ -325,4 +403,124 @@ export function renderSyntheticManuscript(canvas) {
   // Nota de rodape manuscrita
   ctx.font = 'italic 26px "Courier New", monospace';
   ctx.fillText('IPCA mês: 0,48%  |  Selic: 11,25%', 120, 466);
+}
+
+/**
+ * Gera uma amostra sintética de folha pautada com contas básicas e variações
+ * percentuais (incluindo erros clássicos) para demonstrar a auditoria OCR em aula.
+ */
+export function renderSyntheticCalculations(canvas) {
+  const width = 960;
+  const height = 520;
+  canvas.width = width;
+  canvas.height = height;
+  const ctx = canvas.getContext('2d');
+
+  const grad = ctx.createLinearGradient(0, 0, width, height);
+  grad.addColorStop(0, '#f5f1e6');
+  grad.addColorStop(0.65, '#ece6d8');
+  grad.addColorStop(1, '#d8d0be');
+  ctx.fillStyle = grad;
+  ctx.fillRect(0, 0, width, height);
+
+  ctx.strokeStyle = 'rgba(100, 140, 190, 0.25)';
+  ctx.lineWidth = 1.5;
+  for (let y = 70; y < height - 30; y += 58) {
+    ctx.beginPath();
+    ctx.moveTo(40, y);
+    ctx.lineTo(width - 40, y);
+    ctx.stroke();
+  }
+
+  ctx.strokeStyle = 'rgba(190, 90, 90, 0.25)';
+  ctx.beginPath();
+  ctx.moveTo(95, 20);
+  ctx.lineTo(95, height - 20);
+  ctx.stroke();
+
+  ctx.fillStyle = '#182442';
+  ctx.font = 'bold 32px "Courier New", monospace';
+  ctx.fillText('CONTAS A MAO - AUDITORIA', 115, 58);
+
+  ctx.font = '600 34px "Courier New", monospace';
+  const lines = [
+    '1440 - 1200 = 240',
+    '240 / 1200 = 20%',
+    '50 + 50% = 100',
+    '100 x 0,5 x 1,5 = 100',
+    '80 -> 100 = +20%'
+  ];
+
+  lines.forEach((line, idx) => {
+    const jitterX = (idx % 2 === 0 ? 1 : -1) * 4;
+    ctx.save();
+    ctx.translate(120 + jitterX, 122 + idx * 58);
+    ctx.rotate(((idx % 3) - 1) * 0.006);
+    ctx.fillText(line, 0, 0);
+    ctx.restore();
+  });
+
+  ctx.font = 'italic 24px "Courier New", monospace';
+  ctx.fillText('Conferir soma, juros e assimetria', 120, 466);
+}
+
+/**
+ * Gera uma amostra sintética de caderno no método A-N-D-V (2 colunas separadas por "|")
+ * com resumo à esquerda e memória de cálculo + conclusão à direita.
+ */
+export function renderSyntheticAndvSheet(canvas) {
+  const width = 960;
+  const height = 520;
+  canvas.width = width;
+  canvas.height = height;
+  const ctx = canvas.getContext('2d');
+
+  const grad = ctx.createLinearGradient(0, 0, width, height);
+  grad.addColorStop(0, '#f5f1e6');
+  grad.addColorStop(0.65, '#ece6d8');
+  grad.addColorStop(1, '#dcd4c2');
+  ctx.fillStyle = grad;
+  ctx.fillRect(0, 0, width, height);
+
+  // Pautas horizontais
+  ctx.strokeStyle = 'rgba(100, 140, 190, 0.28)';
+  ctx.lineWidth = 1.5;
+  for (let y = 70; y < height - 30; y += 64) {
+    ctx.beginPath();
+    ctx.moveTo(40, y);
+    ctx.lineTo(width - 40, y);
+    ctx.stroke();
+  }
+
+  // Traço vertical separando as duas colunas
+  const splitX = 370;
+  ctx.strokeStyle = '#1e293b';
+  ctx.lineWidth = 2.5;
+  ctx.beginPath();
+  ctx.moveTo(splitX, 82);
+  ctx.lineTo(splitX + 4, 415);
+  ctx.stroke();
+
+  ctx.fillStyle = '#182442';
+  ctx.font = '600 32px "Courier New", monospace';
+  const leftRows = [
+    '(A)  500',
+    '(N)  450',
+    '(D)  -50',
+    '(V)  -10%'
+  ];
+  leftRows.forEach((txt, idx) => {
+    ctx.fillText(txt, 74, 124 + idx * 64);
+  });
+
+  const rightRows = [
+    '450 - 500 = -50',
+    '-50 / 500 = -0,10',
+    '-0,10 x 100 = -10%',
+    'Houve um decréscimo ou redução 10%'
+  ];
+  rightRows.forEach((txt, idx) => {
+    ctx.font = idx === 3 ? '600 24px "Courier New", monospace' : '600 30px "Courier New", monospace';
+    ctx.fillText(txt, splitX + 36, 124 + idx * 64);
+  });
 }

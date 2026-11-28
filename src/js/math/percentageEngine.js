@@ -17,7 +17,7 @@ const EPSILON = 1e-12;
  */
 function assertFiniteNumber(value, label) {
   if (typeof value !== 'number' || !Number.isFinite(value)) {
-    throw new TypeError(`Parâmetro invalido (${label}): esperado número finito.`);
+    throw new TypeError(`Parâmetro inválido (${label}): esperado número finito.`);
   }
 }
 
@@ -56,7 +56,7 @@ export function computeTransition(v0, v1) {
 
   const warnings = [];
   if (v0 < 0) {
-    warnings.push('Base inicial negativa (V0 < 0): a fórmula padrão (V1 - V0) / V0 inverte o sinal intuitivo. Em finanças/contabilidade, prefira |V0| no denominador ou análise a variação absoluta.');
+    warnings.push('Base inicial negativa (V0 < 0): a fórmula padrão (V1 - V0) / V0 inverte o sinal intuitivo. Em finanças/contabilidade, prefira |V0| no denominador ou analise a variação absoluta.');
   }
 
   // Usa |v0| opcional? Mantemos definição padrão + alerta explícito quando v0 < 0
@@ -128,11 +128,11 @@ export function compareRates(rate0Percent, rate1Percent) {
 }
 
 /**
- * Analisa uma série temporal numérica completa (ex.: vendas mensais, IPCA índice, usuarios).
+ * Analisa uma série temporal numérica completa (ex.: vendas mensais, IPCA índice, usuários).
  * Calcula variações período a período (MoM/step), fator acumulado, CAGR por passo,
  * média aritmética das taxas vs. média geométrica (taxa composta efetiva) e soma dos log-retornos.
  *
- * @param {Array<{label: string, value: number}>} séries
+ * @param {Array<{label: string, value: number}>} series
  */
 export function analyzeSeries(series) {
   if (!Array.isArray(series) || series.length < 2) {
@@ -145,7 +145,7 @@ export function analyzeSeries(series) {
   let allPositive = true;
 
   for (let i = 0; i < series.length; i++) {
-    assertFiniteNumber(series[i].value, `séries[${i}].value`);
+    assertFiniteNumber(series[i].value, `series[${i}].value`);
     if (series[i].value <= 0) allPositive = false;
   }
 
@@ -220,7 +220,7 @@ export function analyzeSeries(series) {
  */
 export function chainRates(percentRates) {
   if (!Array.isArray(percentRates) || percentRates.length === 0) {
-    throw new Error('Forneca ao menos uma taxa percentual para encadeamento.');
+    throw new Error('Forneça ao menos uma taxa percentual para encadeamento.');
   }
   let factor = 1;
   let naiveSum = 0;

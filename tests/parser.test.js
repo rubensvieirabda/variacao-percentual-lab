@@ -25,7 +25,7 @@ test('extractSeriesFromText extrai série rotulada de texto OCR multilinha', () 
     VENDAS DO SEMESTRE
     Jan: 1.200,00
     Fev: 1.44O,00
-    Mar: 1.152,00
+    Mar - R$ 1.152,00
   `;
   const series = extractSeriesFromText(raw);
   assert.equal(series.length, 3);

@@ -3,195 +3,437 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Módulo 1 - Variação Percentual | Laboratório OCR &amp; Estatística</title>
+  <title>Módulo 1 — Variação Percentual | Laboratório OCR &amp; Estatística</title>
   <link rel="stylesheet" href="./assets/css/style.css" />
 </head>
 <body>
   <header class="topbar">
     <div class="brand">
-      <span class="brand-tag">MÓDULO 01 // ESTATÍSTICA E MATEMÁTICA APLICADA</span>
-      <span class="brand-title">Variação Percentual: Laboratório OCR Client-Side</span>
+      <span class="brand-tag">MÓDULO 01</span>
+      <span class="brand-title">Variação Percentual — Laboratório Client-Side</span>
     </div>
-    <nav class="nav-links">
-      <a class="btn btn-primary" href="./slides.html">Abrir Apresentação (Slides)</a>
-      <a class="btn" href="./teleprompter.html">Teleprompter Studio</a>
-      <a class="btn" href="./FUNDAMENTAÇÃO_MATEMÁTICA.md">Apostila Formal</a>
+    <nav class="nav-links" aria-label="Navegação do módulo">
+      <a class="nav-pill active" href="./index.html" aria-current="page">Laboratório</a>
+      <a class="nav-pill" href="./slides.html">Slides</a>
+      <a class="nav-pill" href="./teleprompter.html">Teleprompter</a>
+      <a class="nav-pill" href="./apostila.html">Apostila</a>
     </nav>
   </header>
 
   <main class="container">
-    <!-- SEÇÃO 1: CAPTURA DE MANUSCRITO + VISÃO COMPUTACIONAL + OCR -->
-    <section class="panel">
-      <div class="panel-header">
-        <h2>[01] Leitura de Manuscrito em Papel (Visão Computacional + Tesseract.js WASM)</h2>
-        <span class="panel-sub">Processamento 100% local no navegador (zero servidor / pronto para GitHub Pages)</span>
+    <div class="workspace-bar">
+      <div class="tablist" role="tablist" aria-label="Modos do laboratório">
+        <button id="tabBtnOcr" class="tab-btn" type="button" role="tab" aria-selected="true" aria-controls="tabPanelOcr">
+          1. Captura OCR &amp; Série
+        </button>
+        <button id="tabBtnSimulators" class="tab-btn" type="button" role="tab" aria-selected="false" aria-controls="tabPanelSimulators">
+          2. Simuladores (4 Pilares)
+        </button>
       </div>
+      <span class="workspace-hint">100% local no navegador — zero servidor</span>
+    </div>
 
-      <div class="controls-row">
-        <label class="btn" for="fileInput">Carregar Foto do Papel</label>
-        <input id="fileInput" type="file" accept="image/*" capture="environment" hidden />
-
-        <button id="btnCamera" class="btn" type="button">Ativar Câmera</button>
-        <button id="btnCapture" class="btn btn-primary" type="button" hidden>Capturar Quadro</button>
-        <button id="btnSynthetic" class="btn" type="button">Gerar Amostra de Caderno</button>
-        <button id="btnRunOcr" class="btn btn-primary" type="button">Executar OCR</button>
-      </div>
-
-      <div class="controls-row">
-        <label class="control-group">
-          Sensibilidade Bradley-Roth:
-          <input id="sensitivity" type="range" min="0.05" max="0.30" step="0.01" value="0.14" />
-          <span id="sensitivityVal">0.14</span>
-        </label>
-        <label class="control-group">
-          <input id="chkDenoise" type="checkbox" checked /> Limpar Ruído do Papel
-        </label>
-        <label class="control-group">
-          <input id="chkThicken" type="checkbox" /> Engrossar Traço Fino
-        </label>
-        <label class="control-group">
-          <input id="chkNumericOnly" type="checkbox" /> Whitelist Numérica Estrita
-        </label>
-        <label class="control-group">
-          Idioma OCR:
-          <select id="ocrLang" style="width:auto; padding:0.2rem 0.4rem;">
-            <option value="por" selected>Português (por)</option>
-            <option value="eng">Inglês (eng)</option>
-          </select>
-        </label>
-      </div>
-
-      <video id="cameraVideo" autoplay playsinline hidden style="max-height:360px; margin-bottom:1rem;"></video>
-
-      <div class="canvas-grid">
-        <figure class="canvas-box">
-          <figcaption>1. Entrada Original (Manuscrito / Câmera)</figcaption>
-          <canvas id="sourceCanvas"></canvas>
-        </figure>
-        <figure class="canvas-box">
-          <figcaption>2. Pre-processamento CV (Luminância + Integral Image + Binarização Adaptativa)</figcaption>
-          <canvas id="processedCanvas"></canvas>
-        </figure>
-      </div>
-
-      <div id="cvStatus" class="status-bar">Aguardando imagem...</div>
-      <div id="ocrStatus" class="status-bar">Pronto para executar reconhecimento optico (Tesseract.js v5).</div>
-    </section>
-
-    <!-- SEÇÃO 2: VALIDACAO HUMANA + ANÁLISE DE SÉRIE TEMPORAL -->
-    <section class="panel">
-      <div class="panel-header">
-        <h2>[02] Extração, Revisão Humana e Motor Estatístico da Série</h2>
-        <span class="panel-sub">Human-in-the-Loop: valide os números lidos do caderno antes da modelagem</span>
-      </div>
-
-      <div class="split-2">
-        <div>
-          <label class="field-label" for="ocrRawText">Texto Bruto Retornado pelo OCR</label>
-          <textarea id="ocrRawText" placeholder="O texto reconhecido do manuscrito aparecera aqui..."></textarea>
+    <!-- ABA 1: CAPTURA OCR + SÉRIE TEMPORAL -->
+    <div id="tabPanelOcr" class="tab-panel" role="tabpanel" aria-labelledby="tabBtnOcr">
+      <section class="panel">
+        <div class="panel-header">
+          <div class="panel-title-group">
+            <span class="step-badge">PASSO 1</span>
+            <h2>Leitura de Manuscrito (Visão Computacional + Tesseract.js)</h2>
+          </div>
+          <span class="panel-sub">Fotografe ou use a amostra de caderno para testar o pipeline</span>
         </div>
-        <div>
-          <label class="field-label" for="seriesEditor">Série Estruturada (Rótulo: Valor — uma linha por período)</label>
-          <textarea id="seriesEditor">Jan: 1200,00
+
+        <div class="toolbar">
+          <div class="toolbar-group">
+            <label class="btn" for="fileInput">Carregar Foto</label>
+            <input id="fileInput" type="file" accept="image/*" capture="environment" hidden />
+
+            <button id="btnCamera" class="btn" type="button">Câmera</button>
+            <button id="btnCapture" class="btn btn-primary" type="button" hidden>Capturar Quadro</button>
+
+            <div class="chip-row" aria-label="Amostras de caderno">
+              <button id="btnSynthetic" class="chip" type="button" title="Gerar folha com série temporal">Amostra: Série</button>
+              <button id="btnSyntheticAudit" class="chip" type="button" title="Gerar folha com contas à mão">Amostra: Contas</button>
+              <button id="btnSyntheticAndv" class="chip" type="button" title="Gerar folha em 2 colunas (Método A-N-D-V)">Amostra: A-N-D-V</button>
+            </div>
+
+            <button id="btnRunOcr" class="btn btn-primary" type="button">Executar OCR</button>
+          </div>
+
+          <button id="btnToggleCvOptions" class="btn btn-ghost btn-sm" type="button" aria-expanded="false" aria-controls="cvAdvancedDrawer">
+            Ajustes CV &amp; OCR
+          </button>
+        </div>
+
+        <div id="cvAdvancedDrawer" class="advanced-drawer" hidden>
+          <label class="control-group" for="sensitivity">
+            <span>Sensibilidade</span>
+            <input id="sensitivity" type="range" min="0.05" max="0.30" step="0.01" value="0.14" />
+            <strong id="sensitivityVal">0.14</strong>
+          </label>
+          <label class="control-group" for="chkRemoveLines">
+            <span>Remover Pautas do Caderno</span>
+            <input id="chkRemoveLines" type="checkbox" checked />
+          </label>
+          <label class="control-group" for="chkDenoise">
+            <span>Limpar Ruído do Papel</span>
+            <input id="chkDenoise" type="checkbox" checked />
+          </label>
+          <label class="control-group" for="chkThicken">
+            <span>Engrossar Traço Fino</span>
+            <input id="chkThicken" type="checkbox" />
+          </label>
+          <label class="control-group" for="chkNumericOnly">
+            <span>Whitelist Numérica</span>
+            <input id="chkNumericOnly" type="checkbox" />
+          </label>
+          <label class="control-group" for="ocrColumnsMode">
+            <span>Colunas OCR</span>
+            <select id="ocrColumnsMode" style="width:auto; padding:0.22rem 0.45rem;">
+              <option value="auto" selected>Auto (Detectar |)</option>
+              <option value="single">1 Coluna</option>
+              <option value="two">Forçar 2 Colunas</option>
+            </select>
+          </label>
+          <label class="control-group" for="ocrLang">
+            <span>Idioma OCR</span>
+            <select id="ocrLang" style="width:auto; padding:0.22rem 0.45rem;">
+              <option value="por" selected>Português (por)</option>
+              <option value="eng">Inglês (eng)</option>
+            </select>
+          </label>
+        </div>
+
+        <video id="cameraVideo" autoplay playsinline hidden></video>
+
+        <div class="canvas-grid">
+          <figure class="canvas-box">
+            <figcaption>1. Entrada Original (Manuscrito / Câmera)</figcaption>
+            <canvas id="sourceCanvas"></canvas>
+          </figure>
+          <figure class="canvas-box">
+            <figcaption>2. Pré-processamento CV (Bradley-Roth Adaptativo)</figcaption>
+            <canvas id="processedCanvas"></canvas>
+          </figure>
+        </div>
+
+        <div class="status-strip">
+          <div id="cvStatus" class="status-bar"><strong>CV:</strong> Aguardando imagem...</div>
+          <div id="ocrStatus" class="status-bar"><strong>OCR:</strong> Pronto para executar Tesseract.js v5.</div>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-header">
+          <div class="panel-title-group">
+            <span class="step-badge">PASSO 2</span>
+            <h2>Revisão Humana: Série, Auditoria &amp; Ficha A-N-D-V</h2>
+          </div>
+          <div class="segmented-pill" role="tablist" aria-label="Modo de análise do OCR">
+            <button id="subTabSeries" class="seg-btn" type="button" role="tab" aria-selected="true" aria-controls="panelSeriesMode">
+              Série Temporal
+            </button>
+            <button id="subTabAudit" class="seg-btn" type="button" role="tab" aria-selected="false" aria-controls="panelAuditMode">
+              Auditoria de Contas <span id="auditBadge" class="badge-count">0</span>
+            </button>
+            <button id="subTabAndv" class="seg-btn" type="button" role="tab" aria-selected="false" aria-controls="panelAndvMode">
+              Ficha A-N-D-V &amp; Réplica <span id="andvBadge" class="badge-count">OK</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="editor-grid">
+          <div class="editor-card">
+            <div class="editor-card-head">
+              <label class="field-label" for="ocrRawText">Texto Bruto OCR</label>
+              <div class="chip-row">
+                <button id="btnExtractFromOcr" class="btn btn-ghost btn-sm" type="button" title="Extrair série numérica do texto bruto">
+                  → Série
+                </button>
+                <button id="btnAuditFromOcr" class="btn btn-ghost btn-sm" type="button" title="Auditar contas básicas do texto bruto">
+                  → Auditar
+                </button>
+                <button id="btnAndvFromOcr" class="btn btn-ghost btn-sm" type="button" title="Preencher ficha A-N-D-V a partir do texto bruto">
+                  → A-N-D-V
+                </button>
+              </div>
+            </div>
+            <textarea id="ocrRawText" placeholder="O texto reconhecido do manuscrito aparecerá aqui..."></textarea>
+          </div>
+
+          <!-- SUBPAINEL A: SÉRIE TEMPORAL -->
+          <div id="panelSeriesMode" class="editor-card" role="tabpanel" aria-labelledby="subTabSeries">
+            <div class="editor-card-head">
+              <label class="field-label" for="seriesEditor">Série Estruturada (Rótulo: Valor)</label>
+              <div class="chip-row">
+                <button class="chip" type="button" data-series-preset="notebook">Caderno</button>
+                <button class="chip" type="button" data-series-preset="volatility">±50%</button>
+                <button class="chip" type="button" data-series-preset="zero-base">Base 0</button>
+                <button id="btnComputeSeries" class="btn btn-primary btn-sm" type="button">Calcular</button>
+              </div>
+            </div>
+            <textarea id="seriesEditor">Jan: 1200,00
 Fev: 1440,00
 Mar: 1152,00
 Abr: 1382,40
 Mai: 1658,88
 Jun: 1824,77</textarea>
-        </div>
-      </div>
-
-      <div class="controls-row" style="margin-top:0.85rem;">
-        <button id="btnComputeSeries" class="btn btn-primary" type="button">Calcular Variações e Plotar Série</button>
-      </div>
-
-      <div id="seriesSummary"></div>
-      <div id="seriesChart"></div>
-
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr>
-              <th>Transição</th>
-              <th>V0 (Base)</th>
-              <th>V1 (Atual)</th>
-              <th>Delta Abs.</th>
-              <th>Var. % (r)</th>
-              <th>Fator (1+r)</th>
-              <th>Log-Retorno</th>
-              <th>Reversão p/ V0</th>
-            </tr>
-          </thead>
-          <tbody id="seriesTableBody"></tbody>
-        </table>
-      </div>
-    </section>
-
-    <!-- SEÇÃO 3: LABORATÓRIO DOS 4 PILARES DO MÓDULO 1 -->
-    <section class="panel">
-      <div class="panel-header">
-        <h2>[03] Simuladores Diretos: Assimetria, Pontos Percentuais, IPCA e Churn/NRR</h2>
-        <span class="panel-sub">Demonstração interativa das armadilhas classicas em sala de aula</span>
-      </div>
-
-      <div class="tools-grid">
-        <div class="tool-box">
-          <h3>A. Transição Simples &amp; Assimetria</h3>
-          <div class="input-pair">
-            <div>
-              <label class="field-label" for="calcV0">Base (V0)</label>
-              <input id="calcV0" type="number" step="any" value="100" />
-            </div>
-            <div>
-              <label class="field-label" for="calcV1">Final (V1)</label>
-              <input id="calcV1" type="number" step="any" value="80" />
-            </div>
           </div>
-          <div id="calcOutput"></div>
+
+          <!-- SUBPAINEL B: AUDITORIA DE CONTAS BÁSICAS -->
+          <div id="panelAuditMode" class="editor-card" role="tabpanel" aria-labelledby="subTabAudit" hidden>
+            <div class="editor-card-head">
+              <label class="field-label" for="auditEditor">Contas Manuscritas (1 operação por linha)</label>
+              <div class="chip-row">
+                <button class="chip" type="button" data-audit-preset="basic">Contas</button>
+                <button class="chip" type="button" data-audit-preset="traps">Armadilhas %</button>
+                <button id="btnRunAudit" class="btn btn-primary btn-sm" type="button">Auditar</button>
+              </div>
+            </div>
+            <textarea id="auditEditor">1440 - 1200 = 240
+240 / 1200 = 20%
+50 + 50% = 100
+100 x 0,5 x 1,5 = 100
+80 -> 100 = +20%</textarea>
+          </div>
+
+          <!-- SUBPAINEL C: FICHA A-N-D-V & RÉPLICA -->
+          <div id="panelAndvMode" class="editor-card" role="tabpanel" aria-labelledby="subTabAndv" hidden>
+            <div class="editor-card-head">
+              <label class="field-label">Estrutura (A) Antigo · (N) Novo · (D) Dif. · (V) Var.%</label>
+              <div class="chip-row">
+                <button class="chip" type="button" data-andv-preset="reduction">Redução −10%</button>
+                <button class="chip" type="button" data-andv-preset="mistake">Erro comum</button>
+              </div>
+            </div>
+
+            <div class="andv-quad">
+              <div>
+                <label class="field-label" for="andvA">(A) Antigo</label>
+                <input id="andvA" type="number" step="any" value="500" />
+              </div>
+              <div>
+                <label class="field-label" for="andvN">(N) Novo</label>
+                <input id="andvN" type="number" step="any" value="450" />
+              </div>
+              <div>
+                <label class="field-label" for="andvD">(D) Diferença</label>
+                <input id="andvD" type="number" step="any" value="-50" />
+              </div>
+              <div>
+                <label class="field-label" for="andvV">(V) Var. %</label>
+                <input id="andvV" type="number" step="any" value="-10" />
+              </div>
+            </div>
+
+            <label class="field-label" for="andvStepsEditor" style="margin-top:0.35rem;">Memória de Cálculo (Coluna Direita)</label>
+            <textarea id="andvStepsEditor" style="min-height:84px;">450 - 500 = -50
+-50 ÷ 500 = -0,10
+-0,10 × 100 = -10%</textarea>
+
+            <label class="field-label" for="andvConclusion" style="margin-top:0.35rem;">Conclusão Escrita</label>
+            <input id="andvConclusion" type="text" value="Houve um decréscimo ou redução 10%" />
+          </div>
         </div>
 
-        <div class="tool-box">
-          <h3>B. Pontos Percentuais (p.p.) vs. %</h3>
-          <div class="input-pair">
-            <div>
-              <label class="field-label" for="rate0">Taxa 0 (%)</label>
-              <input id="rate0" type="number" step="any" value="10.50" />
-            </div>
-            <div>
-              <label class="field-label" for="rate1">Taxa 1 (%)</label>
-              <input id="rate1" type="number" step="any" value="12.25" />
-            </div>
+        <!-- SAÍDA SÉRIE TEMPORAL -->
+        <div id="seriesResultsWrap">
+          <div id="seriesSummary"></div>
+          <div id="seriesChart"></div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Transição</th>
+                  <th>V0 (Base)</th>
+                  <th>V1 (Atual)</th>
+                  <th>Delta Abs.</th>
+                  <th>Var. % (r)</th>
+                  <th>Fator (1+r)</th>
+                  <th>Log-Retorno</th>
+                  <th>Reversão p/ V0</th>
+                </tr>
+              </thead>
+              <tbody id="seriesTableBody"></tbody>
+            </table>
           </div>
-          <div id="ppOutput"></div>
         </div>
 
-        <div class="tool-box">
-          <h3>C. Encadeamento Composto (IPCA)</h3>
-          <label class="field-label" for="chainInput">Taxas mensais em % (separadas por espaço ou ;)</label>
-          <input id="chainInput" type="text" value="0.42 0.56 0.16 0.38 0.46 0.21" style="margin-bottom:0.75rem;" />
-          <div id="chainOutput"></div>
+        <!-- SAÍDA AUDITORIA DE CONTAS -->
+        <div id="auditResultsWrap" hidden>
+          <div id="auditSummary"></div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Linha</th>
+                  <th>Expressão</th>
+                  <th>Manuscrito</th>
+                  <th>Esperado</th>
+                  <th>Diferença</th>
+                  <th>Status</th>
+                  <th>Diagnóstico</th>
+                </tr>
+              </thead>
+              <tbody id="auditTableBody"></tbody>
+            </table>
+          </div>
         </div>
 
-        <div class="tool-box">
-          <h3>D. Métricas de Dados: Churn, GRR &amp; NRR</h3>
-          <div class="input-pair">
-            <div>
-              <label class="field-label" for="retStart">MRR Inicial</label>
-              <input id="retStart" type="number" step="any" value="100000" />
-            </div>
-            <div>
-              <label class="field-label" for="retLost">MRR Perdido</label>
-              <input id="retLost" type="number" step="any" value="4500" />
-            </div>
+        <!-- SAÍDA FICHA A-N-D-V & RÉPLICA -->
+        <div id="andvResultsWrap" hidden>
+          <div class="table-wrap" style="margin-top:1rem;">
+            <table>
+              <thead>
+                <tr>
+                  <th>Item</th>
+                  <th>Manuscrito</th>
+                  <th>Esperado</th>
+                  <th>Status</th>
+                  <th>Diagnóstico</th>
+                </tr>
+              </thead>
+              <tbody id="andvAuditBody"></tbody>
+            </table>
           </div>
-          <div style="margin-bottom:0.75rem;">
-            <label class="field-label" for="retExp">Expansão / Upsell</label>
-            <input id="retExp" type="number" step="any" value="8200" />
+
+          <div class="replica-card">
+            <div class="replica-toolbar">
+              <div class="panel-title-group">
+                <span class="step-badge">RÉPLICA ESTRUTURADA</span>
+                <span class="panel-sub">Tipografia limpa + estrutura de 2 colunas</span>
+              </div>
+              <div class="chip-row">
+                <select id="replicaTheme" style="width:auto; padding:0.28rem 0.5rem; font-size:0.78rem;">
+                  <option value="paper" selected>Folha Pautada</option>
+                  <option value="dark">Projetor Escuro</option>
+                </select>
+                <select id="replicaMode" style="width:auto; padding:0.28rem 0.5rem; font-size:0.78rem;">
+                  <option value="corrected" selected>Versão Corrigida</option>
+                  <option value="original">Transcrição Auditada</option>
+                </select>
+                <label class="chip" style="display:inline-flex; align-items:center; gap:0.35rem;">
+                  <input id="chkReplicaMarks" type="checkbox" checked /> Marcas ✓/✗
+                </label>
+                <button id="btnDownloadReplica" class="btn btn-primary btn-sm" type="button">Baixar PNG</button>
+                <button id="btnCopyReplica" class="btn btn-sm" type="button">Copiar Texto</button>
+              </div>
+            </div>
+            <canvas id="andvReplicaCanvas"></canvas>
           </div>
-          <div id="retOutput"></div>
         </div>
-      </div>
-    </section>
+      </section>
+    </div>
+
+    <!-- ABA 2: SIMULADORES DOS 4 PILARES -->
+    <div id="tabPanelSimulators" class="tab-panel" role="tabpanel" aria-labelledby="tabBtnSimulators" hidden>
+      <section class="panel">
+        <div class="panel-header">
+          <div class="panel-title-group">
+            <span class="step-badge">4 PILARES</span>
+            <h2>Simuladores Diretos: Armadilhas Clássicas em Aula</h2>
+          </div>
+          <span class="panel-sub">Altere qualquer valor para recalcular em tempo real</span>
+        </div>
+
+        <div class="tools-grid">
+          <div class="tool-box">
+            <div class="tool-head">
+              <div>
+                <h3>A. Transição Simples &amp; Assimetria</h3>
+                <p class="tool-desc">Variação relativa, fator multiplicativo, log-retorno e taxa de recuperação.</p>
+              </div>
+              <div class="chip-row">
+                <button class="chip" type="button" data-sim-preset="drop50">-50%</button>
+                <button class="chip" type="button" data-sim-preset="zero">V0 = 0</button>
+                <button class="chip" type="button" data-sim-preset="neg">V0 &lt; 0</button>
+              </div>
+            </div>
+            <div class="input-pair">
+              <div>
+                <label class="field-label" for="calcV0">Base (V0)</label>
+                <input id="calcV0" type="number" step="any" value="100" />
+              </div>
+              <div>
+                <label class="field-label" for="calcV1">Final (V1)</label>
+                <input id="calcV1" type="number" step="any" value="80" />
+              </div>
+            </div>
+            <div id="calcOutput"></div>
+          </div>
+
+          <div class="tool-box">
+            <div class="tool-head">
+              <div>
+                <h3>B. Pontos Percentuais (p.p.) vs. %</h3>
+                <p class="tool-desc">Diferença absoluta entre taxas já expressas em porcentagem vs. aumento relativo.</p>
+              </div>
+              <div class="chip-row">
+                <button class="chip" type="button" data-sim-preset="selic">Selic 10,5 → 12,25</button>
+              </div>
+            </div>
+            <div class="input-pair">
+              <div>
+                <label class="field-label" for="rate0">Taxa 0 (%)</label>
+                <input id="rate0" type="number" step="any" value="10.50" />
+              </div>
+              <div>
+                <label class="field-label" for="rate1">Taxa 1 (%)</label>
+                <input id="rate1" type="number" step="any" value="12.25" />
+              </div>
+            </div>
+            <div id="ppOutput"></div>
+          </div>
+
+          <div class="tool-box">
+            <div class="tool-head">
+              <div>
+                <h3>C. Encadeamento Composto (IPCA)</h3>
+                <p class="tool-desc">Compara o fator composto real com o erro didático da soma simples de taxas.</p>
+              </div>
+              <div class="chip-row">
+                <button class="chip" type="button" data-sim-preset="ipca6m">IPCA 6m</button>
+                <button class="chip" type="button" data-sim-preset="three10">3× +10%</button>
+              </div>
+            </div>
+            <div>
+              <label class="field-label" for="chainInput">Taxas periódicas em % (espaço ou ;)</label>
+              <input id="chainInput" type="text" value="0.42 0.56 0.16 0.38 0.46 0.21" />
+            </div>
+            <div id="chainOutput"></div>
+          </div>
+
+          <div class="tool-box">
+            <div class="tool-head">
+              <div>
+                <h3>D. Métricas de Dados: Churn, GRR &amp; NRR</h3>
+                <p class="tool-desc">Perda proporcional e retenção bruta/líquida sobre a receita recorrente inicial.</p>
+              </div>
+              <div class="chip-row">
+                <button class="chip" type="button" data-sim-preset="saas-healthy">NRR &gt; 100%</button>
+              </div>
+            </div>
+            <div class="input-triple">
+              <div>
+                <label class="field-label" for="retStart">MRR Inicial</label>
+                <input id="retStart" type="number" step="any" value="100000" />
+              </div>
+              <div>
+                <label class="field-label" for="retLost">MRR Perdido</label>
+                <input id="retLost" type="number" step="any" value="4500" />
+              </div>
+              <div>
+                <label class="field-label" for="retExp">Expansão</label>
+                <input id="retExp" type="number" step="any" value="8200" />
+              </div>
+            </div>
+            <div id="retOutput"></div>
+          </div>
+        </div>
+      </section>
+    </div>
   </main>
 
   <footer class="footer">
