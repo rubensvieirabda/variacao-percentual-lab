@@ -12,7 +12,7 @@ if (Get-Command npm -ErrorAction SilentlyContinue) {
 Write-Host "Iniciando servidor estatico local em http://localhost:$Port (raiz: docs/)" -ForegroundColor Cyan
 Write-Host "Laboratorio:  http://localhost:$Port/index.html" -ForegroundColor Green
 Write-Host "Apresentacao: http://localhost:$Port/slides.html" -ForegroundColor Green
-Write-Host "Teleprompter: http://localhost:$Port/teleprompter.html" -ForegroundColor Green
+Write-Host "Teleprompter: http://localhost:$Port/teleprompter.html (atalho: /tp/)" -ForegroundColor Green
 
 Set-Location (Join-Path $root 'docs')
 

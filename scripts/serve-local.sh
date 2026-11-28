@@ -11,7 +11,7 @@ fi
 echo "Iniciando servidor estatico local em http://localhost:${PORT} (raiz: docs/)"
 echo "Laboratorio:  http://localhost:${PORT}/index.html"
 echo "Apresentacao: http://localhost:${PORT}/slides.html"
-echo "Teleprompter: http://localhost:${PORT}/teleprompter.html"
+echo "Teleprompter: http://localhost:${PORT}/teleprompter.html (atalho: /tp/)"
 
 cd "$ROOT/docs"
 

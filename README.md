@@ -43,6 +43,8 @@ modulo01-variacao-percentual-lab/
 │   ├── index.html                    # Laboratorio Interativo + Leitor OCR
 │   ├── slides.html                   # Apresentacao de Aula (9 slides)
 │   ├── teleprompter.html             # Teleprompter Studio sincronizado
+│   ├── tp/                           # Gerado: alias curto /tp/ para o teleprompter
+│   │   └── index.html                # Copia do teleprompter com caminhos relativos ajustados
 │   ├── assets/                       # Gerado por npm run build:docs (nao editar a mao)
 │   │   ├── css/                      # Copia de src/css
 │   │   └── js/                       # Copia de src/js
@@ -51,7 +53,7 @@ modulo01-variacao-percentual-lab/
 │   ├── TELEPROMPTER_AULA01.md        # Roteiro integral para importar no teleprompter
 │   └── DESCRICAO_YOUTUBE.txt         # Descricao e capitulos do video
 ├── scripts/
-│   ├── build-docs.mjs                # Sincroniza src/css + src/js -> docs/assets
+│   ├── build-docs.mjs                # Sincroniza assets e gera o alias docs/tp/index.html
 │   ├── bootstrap-repo.ps1            # Inicializacao Git + testes + remote (PowerShell 7)
 │   ├── bootstrap-repo.sh             # Inicializacao Git + testes + remote (Bash / WSL)
 │   ├── serve-local.ps1               # Servidor HTTP local (PowerShell)
@@ -80,7 +82,7 @@ modulo01-variacao-percentual-lab/
 └── README.md
 ```
 
-> **Regra de ouro:** edite HTML em `docs/` e CSS/JS em `src/`. Depois rode `npm run build:docs`. Os arquivos em `docs/assets/` sao gerados e nunca devem ser editados diretamente. A raiz do repositorio nao contem HTML — tudo o que e publicado esta em `docs/`.
+> **Regra de ouro:** edite HTML em `docs/` e CSS/JS em `src/`. Depois rode `npm run build:docs`. Os arquivos em `docs/assets/` e `docs/tp/` sao gerados e nunca devem ser editados diretamente. A raiz do repositorio nao contem HTML — tudo o que e publicado esta em `docs/`.
 
 ---
 
@@ -122,6 +124,7 @@ chmod +x scripts/*.sh
    - Laboratorio: `https://SEU_USUARIO.github.io/modulo01-variacao-percentual-lab/`
    - Apresentacao: `https://SEU_USUARIO.github.io/modulo01-variacao-percentual-lab/slides.html`
    - Teleprompter: `https://SEU_USUARIO.github.io/modulo01-variacao-percentual-lab/teleprompter.html`
+   - Atalho: `https://SEU_USUARIO.github.io/modulo01-variacao-percentual-lab/tp/` (`/tp` redireciona para `/tp/`)
 
 ---
 
