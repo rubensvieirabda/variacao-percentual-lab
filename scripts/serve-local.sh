@@ -1,10 +1,19 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
+ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 PORT="${1:-8080}"
-echo "Iniciando servidor estatico local em http://localhost:${PORT}"
+
+if command -v npm >/dev/null 2>&1; then
+  (cd "$ROOT" && npm run build:docs)
+fi
+
+echo "Iniciando servidor estatico local em http://localhost:${PORT} (raiz: docs/)"
 echo "Laboratorio:  http://localhost:${PORT}/index.html"
 echo "Apresentacao: http://localhost:${PORT}/slides.html"
+echo "Teleprompter: http://localhost:${PORT}/teleprompter.html"
+
+cd "$ROOT/docs"
 
 if command -v python3 >/dev/null 2>&1; then
   python3 -m http.server "${PORT}"

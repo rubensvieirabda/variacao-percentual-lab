@@ -5,7 +5,8 @@
   "type": "module",
   "scripts": {
     "test": "node --test tests/*.test.js",
-    "serve": "npx --yes serve -l 8080 ."
+    "build:docs": "node scripts/build-docs.mjs",
+    "serve": "npm run build:docs && npx --yes serve -l 8080 docs"
   },
   "keywords": [
     "estatistica",

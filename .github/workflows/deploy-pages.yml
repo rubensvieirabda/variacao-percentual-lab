@@ -41,13 +41,21 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Sync src assets into docs/assets
+        run: npm run build:docs
+
       - name: Setup Pages
         uses: actions/configure-pages@v5
 
-      - name: Upload artifact
+      - name: Upload docs/ as Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: "."
+          path: "./docs"
 
       - name: Deploy to GitHub Pages
         id: deployment

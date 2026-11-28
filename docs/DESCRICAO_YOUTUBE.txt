@@ -1,0 +1,28 @@
+Variacao Percentual: a taxa de aumento e queda | Modulo 1 (Estatistica e Matematica Aplicada)
+
+Nesta aula nos dominamos a variacao percentual pela raiz: de onde veio o simbolo %, como calcular r = (V1 - V0) / V0, por que subir e cair a mesma porcentagem sempre destri valor (1 - r^2) e como separar pontos percentuais de variacao relativa. Na parte final, fotografamos um manuscrito em papel e usamos Visao Computacional + Tesseract.js direto no navegador para auditar os numeros — sem backend, sem custo de API e sem enviar suas imagens para servidores.
+
+CAPITULOS
+00:00 Abertura: o papel, os numeros e a promessa da aula
+01:00 Slide 1 — O que e variacao percentual
+04:00 Slide 2 — A invencao da porcentagem (per cento, Pacioli, Stevin)
+09:00 Slide 3 — Anatomia: V0, V1, delta, fator multiplicativo e fronteiras da formula
+18:00 Slide 4 — O conflito: assimetria de subir e cair a mesma porcentagem
+26:00 Slide 5 — Armadilhas de midia: p.p. vs % e encadeamento composto
+33:00 Slide 6 — Rigor estatistico: media geometrica, log-retorno e volatilidade
+40:00 Slide 7 — IPCA, CAGR e o efeito da oscilacao
+47:00 Slide 8 — Churn, GRR e NRR: variacao percentual em metricas de dados
+54:00 Slide 9 — Laboratorio OCR client-side: lendo manuscrito no navegador
+
+RECURSOS DA AULA
+- Laboratorio interativo: ./index.html
+- Apresentacao em slides: ./slides.html
+- Teleprompter Studio (sincronizado com os slides): ./teleprompter.html
+- Roteiro completo em Markdown: ./TELEPROMPTER_AULA01.md
+- Apostila formal: ./FUNDAMENTACAO_MATEMATICA.md
+- Decisao arquitetural (por que 100% client-side): ./ADR-001-client-side-cv-ocr.md
+
+CONCEITOS-CHAVE
+variacao percentual, taxa de aumento e queda, fator multiplicativo, assimetria multiplicativa, pontos percentuais (p.p.), IPCA, CAGR, log-retorno, churn, GRR, NRR, OCR no navegador, Tesseract.js, visao computacional, Bradley-Roth, GitHub Pages.
+
+#Estatistica #MatematicaAplicada #VariacaoPercentual #OCR #JavaScript #GitHubPages #DataAnalytics

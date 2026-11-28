@@ -2,7 +2,13 @@
  * Controlador de Apresentacao Web (Deck Interativo)
  * Atalhos: Seta Direita/Espaco (proximo), Seta Esquerda (anterior),
  * N (notas do instrutor), F (tela cheia), Home/End (inicio/fim).
+ * Inclui sincronizacao bidirecional via BroadcastChannel com teleprompter.html.
  */
+
+const SYNC_CHANNEL_NAME = 'modulo01-presentation-sync';
+const syncChannel = typeof BroadcastChannel !== 'undefined'
+  ? new BroadcastChannel(SYNC_CHANNEL_NAME)
+  : null;
 
 const slides = Array.from(document.querySelectorAll('.slide'));
 const counterEl = document.getElementById('slideCounter');
@@ -15,7 +21,7 @@ const btnFullscreen = document.getElementById('btnFullscreen');
 
 let current = 0;
 
-function renderSlide(index) {
+function renderSlide(index, { broadcast = true } = {}) {
   current = Math.max(0, Math.min(slides.length - 1, index));
   slides.forEach((s, i) => {
     s.classList.toggle('active', i === current);
@@ -32,6 +38,21 @@ function renderSlide(index) {
   if (history.replaceState) {
     history.replaceState(null, '', `#slide-${current + 1}`);
   }
+
+  if (broadcast && syncChannel) {
+    syncChannel.postMessage({ type: 'SLIDE_CHANGED', slideIndex: current });
+  }
+}
+
+if (syncChannel) {
+  syncChannel.onmessage = (event) => {
+    const msg = event.data;
+    if (msg && msg.type === 'GO_TO_SLIDE' && typeof msg.slideIndex === 'number') {
+      if (msg.slideIndex !== current) {
+        renderSlide(msg.slideIndex, { broadcast: false });
+      }
+    }
+  };
 }
 
 btnPrev.addEventListener('click', () => renderSlide(current - 1));
@@ -67,4 +88,4 @@ document.addEventListener('keydown', (e) => {
 
 // Leitura do hash inicial (#slide-3)
 const hashMatch = window.location.hash.match(/#slide-(\d+)/);
-renderSlide(hashMatch ? parseInt(hashMatch[1], 10) - 1 : 0);
+renderSlide(hashMatch ? parseInt(hashMatch[1], 10) - 1 : 0, { broadcast: false });
