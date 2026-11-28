@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Modulo 1 - Variacao Percentual | Laboratorio OCR &amp; Estatistica</title>
+  <link rel="stylesheet" href="./src/css/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-tag">MODULO 01 // ESTATISTICA E MATEMATICA APLICADA</span>
+      <span class="brand-title">Variacao Percentual: Laboratorio OCR Client-Side</span>
+    </div>
+    <nav class="nav-links">
+      <a class="btn btn-primary" href="./slides.html">Abrir Apresentacao (Slides)</a>
+      <a class="btn" href="./docs/FUNDAMENTACAO_MATEMATICA.md">Apostila Formal</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <!-- SECAO 1: CAPTURA DE MANUSCRITO + VISAO COMPUTACIONAL + OCR -->
+    <section class="panel">
+      <div class="panel-header">
+        <h2>[01] Leitura de Manuscrito em Papel (Visao Computacional + Tesseract.js WASM)</h2>
+        <span class="panel-sub">Processamento 100% local no navegador (zero servidor / pronto para GitHub Pages)</span>
+      </div>
+
+      <div class="controls-row">
+        <label class="btn" for="fileInput">Carregar Foto do Papel</label>
+        <input id="fileInput" type="file" accept="image/*" capture="environment" hidden />
+
+        <button id="btnCamera" class="btn" type="button">Ativar Camera</button>
+        <button id="btnCapture" class="btn btn-primary" type="button" hidden>Capturar Quadro</button>
+        <button id="btnSynthetic" class="btn" type="button">Gerar Amostra de Caderno</button>
+        <button id="btnRunOcr" class="btn btn-primary" type="button">Executar OCR</button>
+      </div>
+
+      <div class="controls-row">
+        <label class="control-group">
+          Sensibilidade Bradley-Roth:
+          <input id="sensitivity" type="range" min="0.05" max="0.30" step="0.01" value="0.14" />
+          <span id="sensitivityVal">0.14</span>
+        </label>
+        <label class="control-group">
+          <input id="chkDenoise" type="checkbox" checked /> Limpar Ruido do Papel
+        </label>
+        <label class="control-group">
+          <input id="chkThicken" type="checkbox" /> Engrossar Traco Fino
+        </label>
+        <label class="control-group">
+          <input id="chkNumericOnly" type="checkbox" /> Whitelist Numerica Estrita
+        </label>
+        <label class="control-group">
+          Idioma OCR:
+          <select id="ocrLang" style="width:auto; padding:0.2rem 0.4rem;">
+            <option value="por" selected>Portugues (por)</option>
+            <option value="eng">Ingles (eng)</option>
+          </select>
+        </label>
+      </div>
+
+      <video id="cameraVideo" autoplay playsinline hidden style="max-height:360px; margin-bottom:1rem;"></video>
+
+      <div class="canvas-grid">
+        <figure class="canvas-box">
+          <figcaption>1. Entrada Original (Manuscrito / Camera)</figcaption>
+          <canvas id="sourceCanvas"></canvas>
+        </figure>
+        <figure class="canvas-box">
+          <figcaption>2. Pre-processamento CV (Luminancia + Integral Image + Binarizacao Adaptativa)</figcaption>
+          <canvas id="processedCanvas"></canvas>
+        </figure>
+      </div>
+
+      <div id="cvStatus" class="status-bar">Aguardando imagem...</div>
+      <div id="ocrStatus" class="status-bar">Pronto para executar reconhecimento optico (Tesseract.js v5).</div>
+    </section>
+
+    <!-- SECAO 2: VALIDACAO HUMANA + ANALISE DE SERIE TEMPORAL -->
+    <section class="panel">
+      <div class="panel-header">
+        <h2>[02] Extracao, Revisao Humana e Motor Estatistico da Serie</h2>
+        <span class="panel-sub">Human-in-the-Loop: valide os numeros lidos do caderno antes da modelagem</span>
+      </div>
+
+      <div class="split-2">
+        <div>
+          <label class="field-label" for="ocrRawText">Texto Bruto Retornado pelo OCR</label>
+          <textarea id="ocrRawText" placeholder="O texto reconhecido do manuscrito aparecera aqui..."></textarea>
+        </div>
+        <div>
+          <label class="field-label" for="seriesEditor">Serie Estruturada (Rotulo: Valor — uma linha por periodo)</label>
+          <textarea id="seriesEditor">Jan: 1200,00
+Fev: 1440,00
+Mar: 1152,00
+Abr: 1382,40
+Mai: 1658,88
+Jun: 1824,77</textarea>
+        </div>
+      </div>
+
+      <div class="controls-row" style="margin-top:0.85rem;">
+        <button id="btnComputeSeries" class="btn btn-primary" type="button">Calcular Variacoes e Plotar Serie</button>
+      </div>
+
+      <div id="seriesSummary"></div>
+      <div id="seriesChart"></div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Transicao</th>
+              <th>V0 (Base)</th>
+              <th>V1 (Atual)</th>
+              <th>Delta Abs.</th>
+              <th>Var. % (r)</th>
+              <th>Fator (1+r)</th>
+              <th>Log-Retorno</th>
+              <th>Reversao p/ V0</th>
+            </tr>
+          </thead>
+          <tbody id="seriesTableBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- SECAO 3: LABORATÓRIO DOS 4 PILARES DO MODULO 1 -->
+    <section class="panel">
+      <div class="panel-header">
+        <h2>[03] Simuladores Diretos: Assimetria, Pontos Percentuais, IPCA e Churn/NRR</h2>
+        <span class="panel-sub">Demonstracao interativa das armadilhas classicas em sala de aula</span>
+      </div>
+
+      <div class="tools-grid">
+        <div class="tool-box">
+          <h3>A. Transicao Simples &amp; Assimetria</h3>
+          <div class="input-pair">
+            <div>
+              <label class="field-label" for="calcV0">Base (V0)</label>
+              <input id="calcV0" type="number" step="any" value="100" />
+            </div>
+            <div>
+              <label class="field-label" for="calcV1">Final (V1)</label>
+              <input id="calcV1" type="number" step="any" value="80" />
+            </div>
+          </div>
+          <div id="calcOutput"></div>
+        </div>
+
+        <div class="tool-box">
+          <h3>B. Pontos Percentuais (p.p.) vs. %</h3>
+          <div class="input-pair">
+            <div>
+              <label class="field-label" for="rate0">Taxa 0 (%)</label>
+              <input id="rate0" type="number" step="any" value="10.50" />
+            </div>
+            <div>
+              <label class="field-label" for="rate1">Taxa 1 (%)</label>
+              <input id="rate1" type="number" step="any" value="12.25" />
+            </div>
+          </div>
+          <div id="ppOutput"></div>
+        </div>
+
+        <div class="tool-box">
+          <h3>C. Encadeamento Composto (IPCA)</h3>
+          <label class="field-label" for="chainInput">Taxas mensais em % (separadas por espaco ou ;)</label>
+          <input id="chainInput" type="text" value="0.42 0.56 0.16 0.38 0.46 0.21" style="margin-bottom:0.75rem;" />
+          <div id="chainOutput"></div>
+        </div>
+
+        <div class="tool-box">
+          <h3>D. Metricas de Dados: Churn, GRR &amp; NRR</h3>
+          <div class="input-pair">
+            <div>
+              <label class="field-label" for="retStart">MRR Inicial</label>
+              <input id="retStart" type="number" step="any" value="100000" />
+            </div>
+            <div>
+              <label class="field-label" for="retLost">MRR Perdido</label>
+              <input id="retLost" type="number" step="any" value="4500" />
+            </div>
+          </div>
+          <div style="margin-bottom:0.75rem;">
+            <label class="field-label" for="retExp">Expansao / Upsell</label>
+            <input id="retExp" type="number" step="any" value="8200" />
+          </div>
+          <div id="retOutput"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    Modulo 1 — Variacao Percentual | Arquitetura estatica client-side para GitHub Pages | Rubens Vieira
+  </footer>
+
+  <script type="module" src="./src/js/ui/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Slides | Modulo 1 - Variacao Percentual</title>
+  <link rel="stylesheet" href="./src/css/style.css" />
+</head>
+<body class="deck-body">
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-tag">APRESENTACAO DE AULA // MODULO 01</span>
+      <span class="brand-title">Variacao Percentual: Historia, Rigor Matematico, Indicadores e OCR</span>
+    </div>
+    <nav class="nav-links">
+      <a class="btn btn-primary" href="./index.html">Ir para Laboratorio OCR</a>
+    </nav>
+  </header>
+
+  <div class="progress-track">
+    <div id="progressBar" class="progress-fill"></div>
+  </div>
+
+  <main class="deck-stage">
+    <!-- SLIDE 1 -->
+    <section class="slide active" data-note="Apresente o objetivo da aula: sair do calculo mecanico de regra de tres para o dominio rigoroso de taxas de variacao em economia, negocios e ciencia de dados.">
+      <span class="slide-kicker">MODULO 1 // FUNDAMENTOS QUANTITATIVOS</span>
+      <h1>Variacao Percentual: A Taxa de Aumento e Queda</h1>
+      <p>Da matematica mercantil renascentista ao monitoramento moderno de inflacao (IPCA), politica monetaria (Selic), retencao em SaaS (Churn/NRR) e series temporais.</p>
+      <div class="formula-box">r = (V_t - V_{t-1}) / V_{t-1} = (V_t / V_{t-1}) - 1   [para V_{t-1} &gt; 0]</div>
+      <p class="panel-sub">Use as setas do teclado para navegar | Tecla N: notas do instrutor | Tecla F: tela cheia</p>
+    </section>
+
+    <!-- SLIDE 2 -->
+    <section class="slide" data-note="Mostre que a notacao % nao nasceu pronta: evoluiu de abreviaturas manuscritas de 'per cento' (p 100 -> p c° -> 0/0 -> %).">
+      <span class="slide-kicker">1.1 // ORIGEM HISTORICA E EPISTEMOLOGIA</span>
+      <h2>De onde veio a Porcentagem e a Variacao Percentual?</h2>
+      <div class="slide-cols">
+        <div class="slide-card">
+          <h3>Comercio Europeu (Sec. XV - XVI)</h3>
+          <p>Mercadores italianos precisavam padronizar juros, descontos, cambio e margens em base 100. A expressao <strong>per cento</strong> ("por cem") evoluiu em manuscritos contabeis para o simbolo <strong>%</strong>.</p>
+        </div>
+        <div class="slide-card">
+          <h3>Formalizacao Contabil e Financeira</h3>
+          <p><strong>Luca Pacioli</strong> (<em>Summa de arithmetica</em>, 1494) sistematizou o calculo mercantil e a partida dobrada. <strong>Simon Stevin</strong> (1585) difundiu as fracoes decimais e tabelas de juros compostos.</p>
+        </div>
+        <div class="slide-card">
+          <h3>Comparacao Intertemporal</h3>
+          <p>Ao comparar dois instantes (<em>t-1</em> e <em>t</em>), surge a variacao relativa: medir mudanca proporcional de forma independente da unidade de escala (reais, usuarios ou casos).</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 3 -->
+    <section class="slide" data-note="Enfatize a diferenca entre variacao absoluta (mesma unidade dos dados) e relativa (adimensional). Cite explicitamente a restricao de dominio V0 != 0.">
+      <span class="slide-kicker">1.2 // DEFINICAO FORMAL E FATOR MULTIPLICATIVO</span>
+      <h2>Anatomia da Formula e Condicoes de Dominio</h2>
+      <div class="formula-box">
+        Delta V = V_1 - V_0   (variacao absoluta)<br/>
+        r = (V_1 - V_0) / V_0   (taxa relativa, exige V_0 != 0)<br/>
+        F = 1 + r = V_1 / V_0   (fator multiplicativo)
+      </div>
+      <ul>
+        <li><strong>Invariancia de Escala:</strong> passar de 10 para 12 e de 10.000 para 12.000 gera o mesmo fator F = 1,20 (+20%).</li>
+        <li><strong>Fronteira do Dominio (V_0 = 0):</strong> divisao por zero e indefinida. Em lancamentos de produto (0 para 50 clientes), reporte crescimento absoluto ou use base de comparacao alternativa.</li>
+        <li><strong>Base Negativa (V_0 &lt; 0):</strong> lucro passando de -100 para +50 exige cautela; a formula algebrica pura inverte o sinal.</li>
+      </ul>
+    </section>
+
+    <!-- SLIDE 4 -->
+    <section class="slide" data-note="Esta e a armadilha mais frequente em negocios e finanças. Prove no quadro que (1+r)(1-r) = 1 - r^2 < 1 para todo r != 0.">
+      <span class="slide-kicker">1.3 // RIGOR MATEMATICO: ASSIMETRIA MULTIPLICATIVA</span>
+      <h2>Por que cair 50% e subir 50% NAO devolve o capital?</h2>
+      <div class="formula-box">
+        V_final = V_0 * (1 - r) * (1 + r) = V_0 * (1 - r^2) &lt; V_0<br/>
+        Recuperacao exata apos queda p:   r_rec = p / (1 - p)
+      </div>
+      <div class="slide-cols">
+        <div class="slide-card">
+          <h3>Exemplo Numerico</h3>
+          <p>Um ativo de R$ 100 cai 50% (vai para R$ 50). Para retornar a R$ 100, precisa ganhar R$ 50 sobre a nova base de R$ 50: exige <strong>+100%</strong>.</p>
+        </div>
+        <div class="slide-card">
+          <h3>Tabela de Recuperacao</h3>
+          <p>-10% exige +11,11% | -20% exige +25,00% | -50% exige +100,00% | -80% exige +400,00%.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 5 -->
+    <section class="slide" data-note="Diferencie claramente pontos percentuais de variacao percentual. Erro recorrente em telejornais e relatorios executivos.">
+      <span class="slide-kicker">1.4 // ARMADILHAS ESTATISTICAS EM RELATORIOS</span>
+      <h2>Pontos Percentuais (p.p.) vs. Variacao Relativa (%)</h2>
+      <div class="slide-cols">
+        <div class="slide-card">
+          <h3>Caso Selic (10,50% -&gt; 12,25%)</h3>
+          <p><strong>Diferenca absoluta:</strong> +1,75 pontos percentuais (p.p.).</p>
+          <p><strong>Variacao relativa:</strong> (12,25 - 10,50) / 10,50 = <strong>+16,67%</strong> de aumento no juro nominal.</p>
+        </div>
+        <div class="slide-card">
+          <h3>Encadeamento (Nunca Some Taxas!)</h3>
+          <p>Tres meses de inflacao de +10% nao acumulam 30%.</p>
+          <p>Fator composto: (1,10)^3 - 1 = <strong>+33,10%</strong>. A diferenca (+3,10 p.p.) e o efeito dos juros sobre juros.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 6 -->
+    <section class="slide" data-note="Conecte a matematica basica ao calculo diferencial e a econometria moderna: log-retorno resolve a assimetria e permite soma temporal exata.">
+      <span class="slide-kicker">1.5 // PONTE PARA ESTATISTICA E ECONOMETRIA</span>
+      <h2>Media Geometrica (CAGR) e Log-Retorno Continuo</h2>
+      <div class="formula-box">
+        CAGR = (V_n / V_0)^(1/n) - 1   (Media Geometrica dos fatores)<br/>
+        r_log = ln(V_t / V_{t-1}) = ln(V_t) - ln(V_{t-1})
+      </div>
+      <ul>
+        <li><strong>Desigualdade MA &gt;= MG:</strong> a media aritmetica das taxas superestima o crescimento real sempre que ha volatilidade (<em>volatility drag</em> aproximado por sigma^2 / 2).</li>
+        <li><strong>Aditividade Temporal do Log-Retorno:</strong> r_log(0-&gt;n) = soma dos r_log individuais.</li>
+        <li><strong>Simetria Exata:</strong> ln(50/100) = -0,6931 e ln(100/50) = +0,6931 (soma zero).</li>
+        <li><strong>Aproximacao Linear (Taylor):</strong> para |r| pequeno (&lt; 5%), ln(1 + r) ~ r.</li>
+      </ul>
+    </section>
+
+    <!-- SLIDE 7 -->
+    <section class="slide" data-note="Mapeie todos os indicadores atuais exigidos no mercado brasileiro e em equipes de dados.">
+      <span class="slide-kicker">1.6 // MAPA DE INDICADORES ATUAIS</span>
+      <h2>Onde a Variacao Percentual Opera Hoje</h2>
+      <div class="slide-cols">
+        <div class="slide-card">
+          <h3>Macroeconomia (Brasil)</h3>
+          <p><strong>IPCA / INPC (IBGE):</strong> variacao de cesta por indice de Laspeyres encadeado (MoM e 12 meses).</p>
+          <p><strong>Selic (BCB):</strong> taxa basica anualizada e variacoes em p.p. / bps (1 p.p. = 100 bps).</p>
+          <p><strong>PIB / IBC-Br:</strong> variacao real QoQ (dessazonalizada) e YoY.</p>
+        </div>
+        <div class="slide-card">
+          <h3>Produto e Empresas de Dados</h3>
+          <p><strong>MoM / QoQ / YoY / YTD:</strong> comparacoes mensais, trimestrais, anuais e acumuladas no ano.</p>
+          <p><strong>Churn Rate:</strong> perda proporcional de clientes ou receita (MRR).</p>
+          <p><strong>GRR e NRR:</strong> retencao bruta (&lt;=100%) e liquida (inclui expansao/upsell).</p>
+        </div>
+        <div class="slide-card">
+          <h3>Ciencia e Epidemiologia</h3>
+          <p><strong>Taxa de Crescimento r:</strong> variacao proporcional de casos/populacao por janela.</p>
+          <p><strong>Variacao de Expressao (Fold-Change / log2FC):</strong> mesma algebra multiplicativa aplicada a bioinformatica.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 8 -->
+    <section class="slide" data-note="Apresente as referencias historicas e teoricas para embasar cientificamente o modulo sem lacunas.">
+      <span class="slide-kicker">1.7 // GRANDES REFERENCIAS E TEORIAS ENVOLVIDAS</span>
+      <h2>Fundamentos Teoricos e Autores de Referencia</h2>
+      <div class="slide-cols">
+        <div class="slide-card">
+          <h3>Algebra Mercantil e Calculo</h3>
+          <p><strong>Luca Pacioli (1494):</strong> contabilidade e matematica comercial.</p>
+          <p><strong>Jacob Bernoulli (1683) &amp; Leonhard Euler:</strong> capitalizacao continua e descoberta da constante <em>e</em>.</p>
+        </div>
+        <div class="slide-card">
+          <h3>Teoria dos Numeros-Indices</h3>
+          <p><strong>Etienne Laspeyres (1871):</strong> pesos na base inicial (base do IPCA).</p>
+          <p><strong>Hermann Paasche (1874):</strong> pesos no periodo corrente.</p>
+          <p><strong>Irving Fisher (1922):</strong> <em>The Making of Index Numbers</em> e o Indice Ideal (media geometrica de Laspeyres e Paasche).</p>
+        </div>
+        <div class="slide-card">
+          <h3>Series Temporais e Dados</h3>
+          <p><strong>Box &amp; Jenkins (1970):</strong> diferenciacao logaritmica para estacionariedade em series temporais.</p>
+          <p><strong>Manuais IBGE (SNIPC) e BCB:</strong> metodologia oficial de encadeamento de indices no Brasil.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 9 -->
+    <section class="slide" data-note="Explique a arquitetura do laboratorio ao vivo: como uma folha manuscrita vira serie temporal analisada em segundos no navegador, sem servidor.">
+      <span class="slide-kicker">1.8 // PRATICA AO VIVO NO GITHUB PAGES</span>
+      <h2>Do Manuscrito em Papel ao Calculo Rigoroso via JS</h2>
+      <div class="formula-box">
+        [Papel / Camera] -&gt; [Canvas Luminancia + Integral Image + Bradley-Roth] -&gt; [Tesseract.js WASM] -&gt; [Parser pt-BR] -&gt; [Motor Matematico]
+      </div>
+      <ul>
+        <li><strong>100% Client-Side:</strong> roda em hospedagem estatica (GitHub Pages), custo zero e privacidade total das fotos.</li>
+        <li><strong>Visao Computacional Leve:</strong> binarizacao adaptativa local em <em>O(W * H)</em> elimina sombras de caderno sem precisar baixar OpenCV.js (~10 MB).</li>
+        <li><strong>Human-in-the-Loop:</strong> a turma revisa o dado extraido antes da inferencia, reforçando a cultura de auditoria de dados.</li>
+      </ul>
+      <div style="margin-top:1.2rem;">
+        <a class="btn btn-primary" href="./index.html">Abrir Laboratorio OCR Interativo Agora</a>
+      </div>
+    </section>
+  </main>
+
+  <div id="speakerNotes" class="speaker-notes" hidden></div>
+
+  <footer class="deck-controls">
+    <button id="btnPrev" class="btn" type="button">Anterior</button>
+    <div>
+      <span id="slideCounter">01 / 09</span>
+      <button id="btnNotes" class="btn" type="button" style="margin-left:0.75rem;">Notas (N)</button>
+      <button id="btnFullscreen" class="btn" type="button">Tela Cheia (F)</button>
+    </div>
+    <button id="btnNext" class="btn btn-primary" type="button">Proximo</button>
+  </footer>
+
+  <script type="module" src="./src/js/ui/slides.js"></script>
+</body>
+</html>
