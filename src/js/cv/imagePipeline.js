@@ -1,13 +1,13 @@
 /**
- * Pipeline Leve de Visao Computacional em JavaScript Puro (Zero OpenCV.js)
+ * Pipeline Leve de Visão Computacional em JavaScript Puro (Zero OpenCV.js)
  * Projetado para preparar fotografias de manuscritos em papel (caderno, folha pautada,
- * quadro branco) antes da inferencia OCR via Tesseract.js no navegador.
+ * quadro branco) antes da inferência OCR via Tesseract.js no navegador.
  *
- * Complexidade: O(W * H) linear no numero de pixels via Summed-Area Table (Integral Image).
+ * Complexidade: O(W * H) linear no número de pixels via Summed-Area Table (Integral Image).
  */
 
 /**
- * Converte buffer RGBA em luminancia escala de cinza (ITU-R BT.601).
+ * Converte buffer RGBA em luminância escala de cinza (ITU-R BT.601).
  * @param {Uint8ClampedArray} rgba
  * @param {number} width
  * @param {number} height
@@ -23,7 +23,7 @@ export function toGrayscale(rgba, width, height) {
 }
 
 /**
- * Normalizacao robusta de contraste por percentis (2% a 98%).
+ * Normalização robusta de contraste por percentis (2% a 98%).
  * Reduz o impacto de reflexos pontuais e sombras suaves no papel.
  * @param {Uint8Array} gray
  */
@@ -66,7 +66,7 @@ export function stretchContrast(gray) {
 }
 
 /**
- * Constroi Integral Image (Summed-Area Table) para consulta de media local em O(1).
+ * Constroi Integral Image (Summed-Area Table) para consulta de média local em O(1).
  * @param {Uint8Array} gray
  * @param {number} width
  * @param {number} height
@@ -86,15 +86,15 @@ export function buildIntegralImage(gray, width, height) {
 }
 
 /**
- * Binarizacao Adaptativa de Bradley-Roth usando Integral Image.
- * Excelente para manuscritos em papel fotografados sob iluminacao irregular ou sombra.
+ * Binarização Adaptativa de Bradley-Roth usando Integral Image.
+ * Excelente para manuscritos em papel fotografados sob iluminação irregular ou sombra.
  *
  * @param {Uint8Array} gray Imagem em tons de cinza
  * @param {number} width Largura
  * @param {number} height Altura
- * @param {number} windowRatio Fracao da largura para a janela local (padrao 0.045)
- * @param {number} sensitivity Sensibilidade t em (0, 1) — quanto maior, mais seletivo para tinta escura (padrao 0.14)
- * @returns {Uint8Array} Imagem binaria (0 = tinta preta, 255 = fundo branco)
+ * @param {number} windowRatio Fração da largura para a janela local (padrão 0.045)
+ * @param {number} sensitivity Sensibilidade t em (0, 1) — quanto maior, mais seletivo para tinta escura (padrão 0.14)
+ * @returns {Uint8Array} Imagem binária (0 = tinta preta, 255 = fundo branco)
  */
 export function adaptiveThresholdBradley(gray, width, height, windowRatio = 0.045, sensitivity = 0.14) {
   const integral = buildIntegralImage(gray, width, height);
@@ -126,8 +126,8 @@ export function adaptiveThresholdBradley(gray, width, height, windowRatio = 0.04
 }
 
 /**
- * Remove pixels pretos isolados (ruido de textura do papel ou poeira).
- * Um pixel preto so permanece preto se tiver ao menos `minNeighbors` vizinhos pretos na janela 3x3.
+ * Remove pixels pretos isolados (ruído de textura do papel ou poeira).
+ * Um pixel preto só permanece preto se tiver ao menos `minNeighbors` vizinhos pretos na janela 3x3.
  */
 export function removeIsolatedNoise(binary, width, height, minNeighbors = 2) {
   const out = new Uint8Array(binary);
@@ -153,8 +153,8 @@ export function removeIsolatedNoise(binary, width, height, minNeighbors = 2) {
 }
 
 /**
- * Dilatacao morfologica leve sobre tinta preta (engrossa tracos finos de caneta/lapis).
- * Aplica cruz 4-conectada para nao colar digitos proximos.
+ * Dilatação morfologica leve sobre tinta preta (engrossa tracos finos de caneta/lapis).
+ * Aplica cruz 4-conectada para não colar dígitos próximos.
  */
 export function dilateInk(binary, width, height) {
   const out = new Uint8Array(binary);
@@ -177,7 +177,7 @@ export function dilateInk(binary, width, height) {
 }
 
 /**
- * Escreve buffer binario/cinza de volta em ImageData RGBA para renderizacao no Canvas.
+ * Escreve buffer binario/cinza de volta em ImageData RGBA para renderização no Canvas.
  */
 export function grayToImageData(gray, width, height) {
   const rgba = new Uint8ClampedArray(width * height * 4);
@@ -196,7 +196,7 @@ export function grayToImageData(gray, width, height) {
  *
  * @param {HTMLImageElement|HTMLCanvasElement|HTMLVideoElement} source
  * @param {HTMLCanvasElement} targetCanvas Canvas onde a imagem tratada sera desenhada
- * @param {object} options Configuracoes ajustaveis pelo instrutor
+ * @param {object} options Configurações ajustáveis pelo instrutor
  */
 export function preprocessManuscript(source, targetCanvas, options = {}) {
   const {
@@ -242,7 +242,7 @@ export function preprocessManuscript(source, targetCanvas, options = {}) {
   const outData = grayToImageData(processed, width, height);
   ctx.putImageData(outData, 0, 0);
 
-  // Calcula proporcao de pixels de tinta como diagnostico de qualidade de captura
+  // Calcula proporção de pixels de tinta como diagnostico de qualidade de captura
   let inkCount = 0;
   for (let i = 0; i < processed.length; i++) {
     if (processed[i] === 0) inkCount++;
@@ -257,14 +257,14 @@ export function preprocessManuscript(source, targetCanvas, options = {}) {
       inkRatio < 0.005
         ? 'Pouca tinta detectada: reduza a sensibilidade ou aproxime a folha.'
         : inkRatio > 0.35
-          ? 'Excesso de ruido/sombra: aumente a sensibilidade ou melhore a iluminacao.'
+          ? 'Excesso de ruído/sombra: aumente a sensibilidade ou melhore a iluminação.'
           : 'Contraste de tinta adequado para OCR.'
   };
 }
 
 /**
- * Gera uma amostra sintetica de folha pautada manuscrita no Canvas para demonstracao
- * imediata em aula mesmo sem camera conectada.
+ * Gera uma amostra sintética de folha pautada manuscrita no Canvas para demonstração
+ * imediata em aula mesmo sem câmera conectada.
  */
 export function renderSyntheticManuscript(canvas) {
   const width = 960;
@@ -273,7 +273,7 @@ export function renderSyntheticManuscript(canvas) {
   canvas.height = height;
   const ctx = canvas.getContext('2d');
 
-  // Fundo simulando papel levemente amarelado com gradiente de iluminacao lateral
+  // Fundo simulando papel levemente amarelado com gradiente de iluminação lateral
   const grad = ctx.createLinearGradient(0, 0, width, height);
   grad.addColorStop(0, '#f5f1e6');
   grad.addColorStop(0.65, '#ece6d8');
@@ -298,7 +298,7 @@ export function renderSyntheticManuscript(canvas) {
   ctx.lineTo(95, height - 20);
   ctx.stroke();
 
-  // Escrita simulando caneta azul-escura em bloco legivel
+  // Escrita simulando caneta azul-escura em bloco legível
   ctx.fillStyle = '#182442';
   ctx.font = 'bold 34px "Courier New", monospace';
   ctx.fillText('VENDAS TRIMESTRAIS - CADERNO DE CAMPO', 115, 62);
@@ -324,5 +324,5 @@ export function renderSyntheticManuscript(canvas) {
 
   // Nota de rodape manuscrita
   ctx.font = 'italic 26px "Courier New", monospace';
-  ctx.fillText('IPCA mes: 0,48%  |  Selic: 11,25%', 120, 466);
+  ctx.fillText('IPCA mês: 0,48%  |  Selic: 11,25%', 120, 466);
 }

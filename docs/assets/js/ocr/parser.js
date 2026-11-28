@@ -1,11 +1,11 @@
 /**
- * Parser e Sanitizador de Texto OCR para Manuscritos Numericos (pt-BR / Internacional)
- * Extrai pares (V0, V1) ou series temporais rotuladas a partir de texto bruto do OCR.
+ * Parser e Sanitizador de Texto OCR para Manuscritos Numéricos (pt-BR / Internacional)
+ * Extrai pares (V0, V1) ou séries temporais rotuladas a partir de texto bruto do OCR.
  */
 
 /**
- * Normaliza erros tipicos de reconhecimento de digitos manuscritos quando o token
- * apresenta perfil predominantemente numerico.
+ * Normaliza erros típicos de reconhecimento de dígitos manuscritos quando o token
+ * apresenta perfil predominantemente numérico.
  * Ex.: "1.2O0,50" -> "1.200,50", "l450" -> "1450", "8S,4" -> "85,4".
  *
  * @param {string} token
@@ -16,7 +16,7 @@ export function repairNumericToken(token) {
   const digitCount = (clean.match(/\d/g) || []).length;
   if (digitCount === 0) return clean;
 
-  // So corrige letras ambiguas se o token for majoritariamente numerico/pontuacao
+  // Só corrige letras ambíguas se o token for majoritariamente numérico/pontuação
   const alphaLetters = (clean.match(/[A-Za-z]/g) || []).length;
   if (alphaLetters > digitCount) return clean;
 
@@ -29,7 +29,7 @@ export function repairNumericToken(token) {
 }
 
 /**
- * Converte string numerica pt-BR ("1.250,45") ou en-US ("1,250.45") em Number.
+ * Converte string numérica pt-BR ("1.250,45") ou en-US ("1,250.45") em Number.
  * Retorna null se invalida.
  *
  * @param {string} raw
@@ -51,10 +51,10 @@ export function parseLocalizedNumber(raw) {
   if (hasComma && hasDot) {
     // O ultimo separador indica o separador decimal
     if (s.lastIndexOf(',') > s.lastIndexOf('.')) {
-      // Padrao pt-BR: 1.250,50
+      // Padrão pt-BR: 1.250,50
       s = s.replace(/\./g, '').replace(',', '.');
     } else {
-      // Padrao en-US: 1,250.50
+      // Padrão en-US: 1,250.50
       s = s.replace(/,/g, '');
     }
   } else if (hasComma) {
@@ -71,8 +71,8 @@ export function parseLocalizedNumber(raw) {
     if (parts.length > 2) {
       s = parts.join('');
     }
-    // Se for exatamente 3 digitos apos ponto e parte inteira <= 3 digitos (ex: 1.200 em contexto pt-BR),
-    // mantemos como decimal apenas se nao parecer milhar evidente; preferimos manter ponto decimal padrao JS
+    // Se for exatamente 3 dígitos apos ponto e parte inteira <= 3 dígitos (ex: 1.200 em contexto pt-BR),
+    // mantemos como decimal apenas se não parecer milhar evidente; preferimos manter ponto decimal padrão JS
     // quando houver apenas um ponto, exceto se explicitamente formatado com virgula.
   }
 
@@ -81,10 +81,10 @@ export function parseLocalizedNumber(raw) {
 }
 
 /**
- * Extrai serie estruturada [{ label, value, rawLine }] a partir de texto OCR multilinha.
+ * Extrai série estruturada [{ label, value, rawLine }] a partir de texto OCR multilinha.
  * Suporta formatos comuns de caderno:
  *  - "Jan: 1200,00"
- *  - "Mes 1 - R$ 850,50"
+ *  - "Mês 1 - R$ 850,50"
  *  - "100 -> 125"
  *  - "1200  1450  1390"
  *
@@ -106,7 +106,7 @@ export function extractSeriesFromText(rawText) {
     // Ignora linhas de cabecalho sem nenhum digito
     if (!/\d/.test(line)) continue;
 
-    // Caso 1: Formato "Rotulo: Valor" ou "Rotulo = Valor" ou "Rotulo - Valor"
+    // Caso 1: Formato "Rótulo: Valor" ou "Rótulo = Valor" ou "Rótulo - Valor"
     const labeledMatch = line.match(/^([A-Za-zÀ-ÿ0-9/_\s]{1,24})\s*[:=]\s*(.+)$/);
     if (labeledMatch && !line.includes('|')) {
       const label = labeledMatch[1].trim();
@@ -120,9 +120,9 @@ export function extractSeriesFromText(rawText) {
       }
     }
 
-    // Caso 2: Linha com pares ou multiplos numeros (ex: "100 -> 125" ou "1200 1440")
-    // Ignora linhas mistas com percentual explicito se ja temos series principais,
-    // ou extrai todos os tokens numericos validos
+    // Caso 2: Linha com pares ou multiplos números (ex: "100 -> 125" ou "1200 1440")
+    // Ignora linhas mistas com percentual explícito se já temos séries principais,
+    // ou extrai todos os tokens numéricos válidos
     const tokens = line.match(/[+-]?\d[\d.,OoIlSsBbZz]*/g) || [];
     for (const token of tokens) {
       const val = parseLocalizedNumber(token);
@@ -140,8 +140,8 @@ export function extractSeriesFromText(rawText) {
 }
 
 /**
- * Converte serie estruturada para formato editavel simples (uma linha por observacao)
- * para revisao humana antes do calculo.
+ * Converte série estruturada para formato editável simples (uma linha por observação)
+ * para revisão humana antes do cálculo.
  */
 export function formatSeriesForEditor(series) {
   return series
@@ -150,7 +150,7 @@ export function formatSeriesForEditor(series) {
 }
 
 /**
- * Faz parse do editor revisado pelo usuario (formato "Rotulo: Numero" ou apenas "Numero").
+ * Faz parse do editor revisado pelo usuario (formato "Rótulo: Número" ou apenas "Número").
  */
 export function parseEditorInput(text) {
   const lines = text

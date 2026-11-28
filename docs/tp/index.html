@@ -3,29 +3,29 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Teleprompter Studio | Modulo 1 - Variacao Percentual</title>
-  <meta name="description" content="Teleprompter client-side do Modulo 1 com sincronizacao bidirecional de slides, roteiro editavel e telemetria de leitura." />
+  <title>Teleprompter Studio | Módulo 1 - Variação Percentual</title>
+  <meta name="description" content="Teleprompter client-side do Módulo 1 com sincronização bidirecional de slides, roteiro editável e telemetria de leitura." />
   <link rel="stylesheet" href="../assets/css/teleprompter.css" />
 </head>
 <body>
   <header class="tp-topbar">
     <div class="tp-brand">
-      <span class="tp-badge">MODULO 01 // TELEPROMPTER STUDIO</span>
+      <span class="tp-badge">MÓDULO 01 // TELEPROMPTER STUDIO</span>
       <span id="liveSectionLabel" class="tp-section-live">Aguardando roteiro...</span>
     </div>
     <nav class="tp-actions" aria-label="Controles do teleprompter">
-      <button id="btnPlayPause" class="tp-btn tp-btn-primary" type="button" title="Iniciar/pausar (Espaco)">
-        <span id="playLabel">Iniciar (Espaco)</span>
+      <button id="btnPlayPause" class="tp-btn tp-btn-primary" type="button" title="Iniciar/pausar (Espaço)">
+        <span id="playLabel">Iniciar (Espaço)</span>
       </button>
-      <button id="btnResetTop" class="tp-btn" type="button" title="Voltar ao inicio (R)">Inicio</button>
+      <button id="btnResetTop" class="tp-btn" type="button" title="Voltar ao início (R)">Início</button>
       <button id="btnMirrorQuick" class="tp-btn" type="button" title="Espelhar horizontalmente (M)">Espelhar</button>
       <button id="btnVoiceAssist" class="tp-btn" type="button" title="Controle por voz opcional">Voz: Off</button>
-      <button id="btnChapters" class="tp-btn" type="button" aria-expanded="false" aria-controls="chaptersDrawer" title="Capitulos (C)">Capitulos</button>
-      <button id="btnSettings" class="tp-btn" type="button" aria-expanded="false" aria-controls="settingsDrawer" title="Configuracoes">Ajustes</button>
+      <button id="btnChapters" class="tp-btn" type="button" aria-expanded="false" aria-controls="chaptersDrawer" title="Capítulos (C)">Capítulos</button>
+      <button id="btnSettings" class="tp-btn" type="button" aria-expanded="false" aria-controls="settingsDrawer" title="Configurações">Ajustes</button>
       <button id="btnEditor" class="tp-btn" type="button" title="Editar roteiro (E)">Roteiro</button>
       <button id="btnShortcuts" class="tp-btn" type="button" title="Atalhos (?)">Atalhos</button>
       <a class="tp-btn" href="../slides.html">Slides</a>
-      <a class="tp-btn" href="../index.html">Laboratorio</a>
+      <a class="tp-btn" href="../index.html">Laboratório</a>
       <button id="btnFullscreen" class="tp-btn" type="button" title="Tela cheia (F)">Tela Cheia</button>
     </nav>
   </header>
@@ -63,24 +63,24 @@
     </div>
   </footer>
 
-  <aside id="chaptersDrawer" class="tp-drawer tp-drawer-left" aria-label="Capitulos do roteiro">
+  <aside id="chaptersDrawer" class="tp-drawer tp-drawer-left" aria-label="Capítulos do roteiro">
     <div class="tp-drawer-header">
-      <h2>Capitulos / Slides</h2>
-      <button id="btnCloseChapters" class="tp-btn" type="button" aria-label="Fechar capitulos">Fechar</button>
+      <h2>Capítulos / Slides</h2>
+      <button id="btnCloseChapters" class="tp-btn" type="button" aria-label="Fechar capítulos">Fechar</button>
     </div>
     <ul id="chapterList" class="tp-chapter-list"></ul>
   </aside>
 
-  <aside id="settingsDrawer" class="tp-drawer tp-drawer-right" aria-label="Configuracoes do estudio">
+  <aside id="settingsDrawer" class="tp-drawer tp-drawer-right" aria-label="Configurações do estúdio">
     <div class="tp-drawer-header">
-      <h2>Configuracoes do Estudio</h2>
-      <button id="btnCloseSettings" class="tp-btn" type="button" aria-label="Fechar configuracoes">Fechar</button>
+      <h2>Configurações do Estúdio</h2>
+      <button id="btnCloseSettings" class="tp-btn" type="button" aria-label="Fechar configurações">Fechar</button>
     </div>
 
     <div class="tp-control-block">
       <span class="tp-label">Tema</span>
       <div class="tp-segmented">
-        <button class="tp-btn" type="button" data-set-theme="oled">Estudio OLED</button>
+        <button class="tp-btn" type="button" data-set-theme="oled">Estúdio OLED</button>
         <button class="tp-btn" type="button" data-set-theme="terminal">Terminal</button>
         <button class="tp-btn" type="button" data-set-theme="paper">Papel Diurno</button>
         <button class="tp-btn" type="button" data-set-theme="amber">Ambar</button>
@@ -114,7 +114,7 @@
       <input id="letterSpacingRange" type="range" min="-0.02" max="0.08" step="0.005" value="0.01" />
       <label class="tp-label" for="columnWidthRange">Largura da coluna <strong id="columnWidthVal">68%</strong></label>
       <input id="columnWidthRange" type="range" min="40" max="95" step="1" value="68" />
-      <label class="tp-label" for="guidePosRange">Posicao da linha guia <strong id="guidePosVal">32%</strong></label>
+      <label class="tp-label" for="guidePosRange">Posição da linha guia <strong id="guidePosVal">32%</strong></label>
       <input id="guidePosRange" type="range" min="15" max="55" step="1" value="32" />
     </div>
 
@@ -127,7 +127,7 @@
       <label class="tp-check-row" for="chkSlideSync">Sincronizar com slides <input id="chkSlideSync" type="checkbox" checked /></label>
     </div>
 
-    <button id="btnResetSettings" class="tp-btn tp-btn-danger" type="button">Restaurar padrao de estudio</button>
+    <button id="btnResetSettings" class="tp-btn tp-btn-danger" type="button">Restaurar padrão de estúdio</button>
   </aside>
 
   <div id="editorModal" class="tp-modal-backdrop" hidden>
@@ -136,7 +136,7 @@
         <h2>Editor de Roteiro</h2>
         <button id="btnCloseEditor" class="tp-btn" type="button" aria-label="Fechar editor">Fechar</button>
       </div>
-      <p class="tp-section-live">Use <strong>### [TITULO — SLIDE N]</strong> para secoes, <strong>[DEIXA]</strong> para instrucoes de camera e <strong>**enfase**</strong> para destacar palavras faladas.</p>
+      <p class="tp-section-live">Use <strong>### [TÍTULO — SLIDE N]</strong> para seções, <strong>[DEIXA]</strong> para instruções de câmera e <strong>**enfase**</strong> para destacar palavras faladas.</p>
       <label class="tp-label" for="scriptTextarea">Roteiro em Markdown</label>
       <textarea id="scriptTextarea" spellcheck="false"></textarea>
       <div class="tp-actions">
@@ -156,7 +156,7 @@
         <button id="btnCloseShortcuts" class="tp-btn" type="button" aria-label="Fechar atalhos">Fechar</button>
       </div>
       <div class="tp-shortcuts-grid">
-        <div class="tp-shortcut-item"><span>Iniciar / pausar</span><span class="tp-kbd">Espaco</span></div>
+        <div class="tp-shortcut-item"><span>Iniciar / pausar</span><span class="tp-kbd">Espaço</span></div>
         <div class="tp-shortcut-item"><span>Velocidade + / -</span><span class="tp-kbd">↑ / ↓</span></div>
         <div class="tp-shortcut-item"><span>Fonte + / -</span><span class="tp-kbd">] / [</span></div>
         <div class="tp-shortcut-item"><span>Voltar ao topo</span><span class="tp-kbd">R</span></div>
@@ -164,7 +164,7 @@
         <div class="tp-shortcut-item"><span>Linha guia</span><span class="tp-kbd">G</span></div>
         <div class="tp-shortcut-item"><span>Mostrar / ocultar HUD</span><span class="tp-kbd">H</span></div>
         <div class="tp-shortcut-item"><span>Tela cheia</span><span class="tp-kbd">F</span></div>
-        <div class="tp-shortcut-item"><span>Capitulos</span><span class="tp-kbd">C</span></div>
+        <div class="tp-shortcut-item"><span>Capítulos</span><span class="tp-kbd">C</span></div>
         <div class="tp-shortcut-item"><span>Editor de roteiro</span><span class="tp-kbd">E</span></div>
         <div class="tp-shortcut-item"><span>Saltar para slide</span><span class="tp-kbd">1 a 9</span></div>
         <div class="tp-shortcut-item"><span>Fechar painéis</span><span class="tp-kbd">Esc</span></div>
@@ -174,7 +174,7 @@
 
   <div id="countdownOverlay" class="tp-countdown" hidden>
     <span id="countdownNum" class="tp-countdown-num">3</span>
-    <span class="tp-countdown-sub">Preparando a gravacao</span>
+    <span class="tp-countdown-sub">Preparando a gravação</span>
   </div>
 
   <div id="tpToast" class="tp-toast" hidden></div>

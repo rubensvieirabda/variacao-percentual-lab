@@ -1,33 +1,33 @@
 /**
- * Motor Matematico e Estatistico - Modulo 1: Variacao Percentual
- * Implementacao pura, deterministica e livre de dependencias de DOM.
+ * Motor Matemático e Estatístico - Módulo 1: Variação Percentual
+ * Implementação pura, determinística e livre de dependências de DOM.
  *
  * Premissas formais:
- * - Para variacao percentual simples r = (V1 - V0) / V0, exige-se V0 != 0.
- * - Para retorno logaritmico continuo r_log = ln(V1 / V0), exige-se V0 > 0 e V1 > 0.
- * - Pontos percentuais (p.p.) representam diferenca absoluta entre duas taxas ja expressas em %.
+ * - Para variação percentual simples r = (V1 - V0) / V0, exige-se V0 != 0.
+ * - Para retorno logarítmico contínuo r_log = ln(V1 / V0), exige-se V0 > 0 e V1 > 0.
+ * - Pontos percentuais (p.p.) representam diferença absoluta entre duas taxas já expressas em %.
  */
 
 const EPSILON = 1e-12;
 
 /**
- * Valida se o valor e um numero finito utilizavel.
+ * Valida se o valor é um número finito utilizável.
  * @param {number} value
  * @param {string} label
  */
 function assertFiniteNumber(value, label) {
   if (typeof value !== 'number' || !Number.isFinite(value)) {
-    throw new TypeError(`Parametro invalido (${label}): esperado numero finito.`);
+    throw new TypeError(`Parâmetro invalido (${label}): esperado número finito.`);
   }
 }
 
 /**
- * Calcula variacao absoluta, relativa, fator multiplicativo,
- * log-retorno e taxa de recuperacao/assimetria entre dois estados.
+ * Calcula variação absoluta, relativa, fator multiplicativo,
+ * log-retorno e taxa de recuperação/assimetria entre dois estados.
  *
  * @param {number} v0 Valor inicial (base t-1)
  * @param {number} v1 Valor final (estado t)
- * @returns {object} Metricas completas da transicao
+ * @returns {object} Métricas completas da transição
  */
 export function computeTransition(v0, v1) {
   assertFiniteNumber(v0, 'v0');
@@ -49,17 +49,17 @@ export function computeTransition(v0, v1) {
       asymmetryRecoveryRate: null,
       asymmetryRecoveryPercent: null,
       roundTripNetLossPercent: null,
-      direction: absoluteDelta > 0 ? 'aumento' : absoluteDelta < 0 ? 'queda' : 'estavel',
-      warnings: ['Base inicial igual a zero (V0 = 0): variacao percentual e matematicamente indefinida (divisao por zero). Utilize variacao absoluta ou analise de fluxo.']
+      direction: absoluteDelta > 0 ? 'aumento' : absoluteDelta < 0 ? 'queda' : 'estável',
+      warnings: ['Base inicial igual a zero (V0 = 0): variação percentual é matematicamente indefinida (divisão por zero). Utilize variação absoluta ou analise de fluxo.']
     };
   }
 
   const warnings = [];
   if (v0 < 0) {
-    warnings.push('Base inicial negativa (V0 < 0): a formula padrao (V1 - V0) / V0 inverte o sinal intuitivo. Em financas/contabilidade, prefira |V0| no denominador ou analise a variacao absoluta.');
+    warnings.push('Base inicial negativa (V0 < 0): a fórmula padrão (V1 - V0) / V0 inverte o sinal intuitivo. Em finanças/contabilidade, prefira |V0| no denominador ou analise a variação absoluta.');
   }
 
-  // Usa |v0| opcional? Mantemos definicao padrao + alerta explicito quando v0 < 0
+  // Usa |v0| opcional? Mantemos definição padrão + alerta explícito quando v0 < 0
   const relativeRate = absoluteDelta / Math.abs(v0);
   const signedStandardRate = absoluteDelta / v0;
   const multiplier = v1 / v0;
@@ -70,10 +70,10 @@ export function computeTransition(v0, v1) {
     logReturn = Math.log(v1 / v0);
     linearApproxError = signedStandardRate - logReturn;
   } else {
-    warnings.push('Log-retorno indefinido no dominio real: requer V0 > 0 e V1 > 0.');
+    warnings.push('Log-retorno indefinido no domínio real: requer V0 > 0 e V1 > 0.');
   }
 
-  // Assimetria multiplicativa: se r e a variacao a partir de V0 > 0, qual taxa r_rev traz V1 de volta a V0?
+  // Assimetria multiplicativa: se r é a variação a partir de V0 > 0, qual taxa r_rev traz V1 de volta a V0?
   // (1 + r)(1 + r_rev) = 1 => r_rev = -r / (1 + r)
   let asymmetryRecoveryRate = null;
   let roundTripNetLossPercent = null;
@@ -98,14 +98,14 @@ export function computeTransition(v0, v1) {
     asymmetryRecoveryRate,
     asymmetryRecoveryPercent: asymmetryRecoveryRate !== null ? asymmetryRecoveryRate * 100 : null,
     roundTripNetLossPercent,
-    direction: absoluteDelta > EPSILON ? 'aumento' : absoluteDelta < -EPSILON ? 'queda' : 'estavel',
+    direction: absoluteDelta > EPSILON ? 'aumento' : absoluteDelta < -EPSILON ? 'queda' : 'estável',
     warnings
   };
 }
 
 /**
  * Compara duas taxas expressas em porcentagem (ex.: Selic de 10.5% para 12.25%).
- * Evita a confusao classica entre pontos percentuais (p.p.) e variacao relativa (%).
+ * Evita a confusão clássica entre pontos percentuais (p.p.) e variação relativa (%).
  *
  * @param {number} rate0Percent Taxa inicial em % (ex: 10.5)
  * @param {number} rate1Percent Taxa final em % (ex: 12.25)
@@ -128,15 +128,15 @@ export function compareRates(rate0Percent, rate1Percent) {
 }
 
 /**
- * Analisa uma serie temporal numerica completa (ex.: vendas mensais, IPCA indice, usuarios).
- * Calcula variacoes periodo a periodo (MoM/step), fator acumulado, CAGR por passo,
- * media aritmetica das taxas vs. media geometrica (taxa composta efetiva) e soma dos log-retornos.
+ * Analisa uma série temporal numérica completa (ex.: vendas mensais, IPCA índice, usuarios).
+ * Calcula variações período a período (MoM/step), fator acumulado, CAGR por passo,
+ * média aritmética das taxas vs. média geométrica (taxa composta efetiva) e soma dos log-retornos.
  *
- * @param {Array<{label: string, value: number}>} series
+ * @param {Array<{label: string, value: number}>} séries
  */
 export function analyzeSeries(series) {
   if (!Array.isArray(series) || series.length < 2) {
-    throw new Error('A serie precisa conter pelo menos 2 observacoes validas.');
+    throw new Error('A série precisa conter pelo menos 2 observações válidas.');
   }
 
   const steps = [];
@@ -145,7 +145,7 @@ export function analyzeSeries(series) {
   let allPositive = true;
 
   for (let i = 0; i < series.length; i++) {
-    assertFiniteNumber(series[i].value, `series[${i}].value`);
+    assertFiniteNumber(series[i].value, `séries[${i}].value`);
     if (series[i].value <= 0) allPositive = false;
   }
 
@@ -174,12 +174,12 @@ export function analyzeSeries(series) {
   const periods = series.length - 1;
   const overall = computeTransition(first, last);
 
-  // Media aritmetica das taxas simples (viesada para cima quando ha volatilidade)
+  // Média aritmética das taxas simples (viesada para cima quando há volatilidade)
   const arithmeticMeanRate = validRates.length > 0
     ? validRates.reduce((acc, r) => acc + r, 0) / validRates.length
     : null;
 
-  // Taxa composta efetiva por periodo (CAGR / Media Geometrica dos fatores - 1)
+  // Taxa composta efetiva por período (CAGR / Média Geométrica dos fatores - 1)
   let cagrRate = null;
   let volatilityDragPercent = null;
   if (allPositive && first > 0 && last > 0) {
@@ -189,7 +189,7 @@ export function analyzeSeries(series) {
     }
   }
 
-  // Variancia amostral das taxas simples (dispersao da variacao)
+  // Variância amostral das taxas simples (dispersao da variação)
   let rateStdDevPercent = null;
   if (validRates.length >= 2 && arithmeticMeanRate !== null) {
     const variance = validRates.reduce((acc, r) => acc + Math.pow(r - arithmeticMeanRate, 2), 0) / (validRates.length - 1);
@@ -213,7 +213,7 @@ export function analyzeSeries(series) {
 }
 
 /**
- * Calcula taxa de juros/inflacao acumulada por encadeamento multiplicativo de taxas periodicas.
+ * Calcula taxa de juros/inflação acumulada por encadeamento multiplicativo de taxas periodicas.
  * Ex.: IPCA mensal [0.42, 0.56, 0.16] -> ((1.0042 * 1.0056 * 1.0016) - 1) * 100.
  *
  * @param {number[]} percentRates Lista de taxas em porcentagem
@@ -239,7 +239,7 @@ export function chainRates(percentRates) {
 }
 
 /**
- * Calcula taxa de Churn e Retencao (GRR / NRR) para dados de negocio/SaaS.
+ * Calcula taxa de Churn e Retenção (GRR / NRR) para dados de negocio/SaaS.
  */
 export function computeRetentionMetrics({
   startBase,

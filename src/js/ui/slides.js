@@ -1,8 +1,8 @@
 /**
- * Controlador de Apresentacao Web (Deck Interativo)
- * Atalhos: Seta Direita/Espaco (proximo), Seta Esquerda (anterior),
- * N (notas do instrutor), F (tela cheia), Home/End (inicio/fim).
- * Inclui sincronizacao bidirecional via BroadcastChannel com teleprompter.html.
+ * Controlador de Apresentação Web (Deck Interativo)
+ * Atalhos: Seta Direita/Espaço (proximo), Seta Esquerda (anterior),
+ * N (notas do instrutor), F (tela cheia), Home/End (início/fim).
+ * Inclui sincronização bidirecional via BroadcastChannel com teleprompter.html.
  */
 
 const SYNC_CHANNEL_NAME = 'modulo01-presentation-sync';

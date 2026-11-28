@@ -9,9 +9,9 @@ if (Get-Command npm -ErrorAction SilentlyContinue) {
     try { npm run build:docs } finally { Pop-Location }
 }
 
-Write-Host "Iniciando servidor estatico local em http://localhost:$Port (raiz: docs/)" -ForegroundColor Cyan
-Write-Host "Laboratorio:  http://localhost:$Port/index.html" -ForegroundColor Green
-Write-Host "Apresentacao: http://localhost:$Port/slides.html" -ForegroundColor Green
+Write-Host "Iniciando servidor estático local em http://localhost:$Port (raiz: docs/)" -ForegroundColor Cyan
+Write-Host "Laboratório:  http://localhost:$Port/index.html" -ForegroundColor Green
+Write-Host "Apresentação: http://localhost:$Port/slides.html" -ForegroundColor Green
 Write-Host "Teleprompter: http://localhost:$Port/teleprompter.html (atalho: /tp/)" -ForegroundColor Green
 
 Set-Location (Join-Path $root 'docs')
@@ -23,5 +23,5 @@ if (Get-Command python -ErrorAction SilentlyContinue) {
 } elseif (Get-Command npx -ErrorAction SilentlyContinue) {
     npx --yes serve -l $Port .
 } else {
-    Write-Error "Instale Python 3 ou Node.js para subir o servidor estatico local."
+    Write-Error "Instale Python 3 ou Node.js para subir o servidor estático local."
 }

@@ -3,7 +3,7 @@
    ========================================================================== */
 
 :root {
-  /* Tokens default: Estudio OLED */
+  /* Tokens default: Estúdio OLED */
   --tp-bg: #000000;
   --tp-surface: #0d1321;
   --tp-surface-elevated: #141d31;
@@ -20,7 +20,7 @@
   --tp-ok: #34d399;
   --tp-vignette-rgb: 0, 0, 0;
 
-  /* Parametros dinamicos controlados pelo usuario */
+  /* Parâmetros dinamicos controlados pelo usuario */
   --tp-font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
   --tp-font-size: 52px;
   --tp-line-height: 1.55;
@@ -33,7 +33,7 @@
   --font-mono: 'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, monospace;
 }
 
-/* Tema: Terminal Dark (coeso com o resto do repositorio) */
+/* Tema: Terminal Dark (coeso com o resto do repositório) */
 [data-theme="terminal"] {
   --tp-bg: #0b1120;
   --tp-surface: #111827;
@@ -78,7 +78,7 @@
   --tp-vignette-rgb: 9, 9, 11;
 }
 
-/* Familias tipograficas dedicadas a leitura em camera */
+/* Familias tipograficas dedicadas a leitura em câmera */
 [data-font="sans"] {
   --tp-font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
 }
@@ -263,7 +263,7 @@ body.hud-hidden .tp-transport {
   scrollbar-color: var(--tp-border) transparent;
 }
 
-/* Espelhamento optico (aplica somente ao conteudo lido, preservando HUD legivel) */
+/* Espelhamento optico (aplica somente ao conteudo lido, preservando HUD legível) */
 .tp-stage.mirror-x .tp-content-transform {
   transform: scaleX(-1);
 }
@@ -521,7 +521,7 @@ body.hud-hidden .tp-transport {
   background: var(--tp-ok);
 }
 
-/* ==================== DRAWERS (CONTROLES & CAPITULOS) ==================== */
+/* ==================== DRAWERS (CONTROLES & CAPÍTULOS) ==================== */
 .tp-drawer {
   position: fixed;
   top: 56px;

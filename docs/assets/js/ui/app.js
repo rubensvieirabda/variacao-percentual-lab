@@ -1,7 +1,7 @@
 /**
- * Orquestrador da Interface do Laboratorio Interativo - Modulo 1
- * Integra captura de manuscrito (arquivo, camera ou amostra), Visao Computacional,
- * OCR Tesseract.js, revisao humana e Motor Matematico.
+ * Orquestrador da Interface do Laboratório Interativo - Módulo 1
+ * Integra captura de manuscrito (arquivo, câmera ou amostra), Visão Computacional,
+ * OCR Tesseract.js, revisão humana e Motor Matemático.
  */
 
 import {
@@ -91,7 +91,7 @@ function runPreprocess() {
     thickenStrokes: els.chkThicken.checked
   });
 
-  els.cvStatus.textContent = `Resolucao: ${report.width}x${report.height}px | Tinta: ${(report.inkRatio * 100).toFixed(1)}% | ${report.qualityHint}`;
+  els.cvStatus.textContent = `Resolução: ${report.width}x${report.height}px | Tinta: ${(report.inkRatio * 100).toFixed(1)}% | ${report.qualityHint}`;
 }
 
 function loadSourceCanvasFromImage(img) {
@@ -128,7 +128,7 @@ els.fileInput.addEventListener('change', (e) => {
   reader.readAsDataURL(file);
 });
 
-// Camera nativa (celulares e webcams)
+// Câmera nativa (celulares e webcams)
 els.btnCamera.addEventListener('click', async () => {
   try {
     stopCamera();
@@ -140,9 +140,9 @@ els.btnCamera.addEventListener('click', async () => {
     els.cameraVideo.srcObject = stream;
     els.cameraVideo.hidden = false;
     els.btnCapture.hidden = false;
-    els.cvStatus.textContent = 'Camera ativa. Enquadre o manuscrito com boa iluminacao e clique em Capturar Quadro.';
+    els.cvStatus.textContent = 'Câmera ativa. Enquadre o manuscrito com boa iluminação e clique em Capturar Quadro.';
   } catch (err) {
-    els.cvStatus.textContent = `Camera indisponivel (${err.message}). Use o botao de upload de foto ou a Amostra Sintetica.`;
+    els.cvStatus.textContent = `Câmera indisponível (${err.message}). Use o botao de upload de foto ou a Amostra Sintética.`;
   }
 });
 
@@ -157,13 +157,13 @@ els.btnCapture.addEventListener('click', () => {
   runPreprocess();
 });
 
-// Amostra sintetica para aula
+// Amostra sintética para aula
 els.btnSynthetic.addEventListener('click', () => {
   stopCamera();
   renderSyntheticManuscript(els.sourceCanvas);
   state.sourceImage = els.sourceCanvas;
   runPreprocess();
-  els.ocrStatus.textContent = 'Amostra sintetica gerada no Canvas. Clique em Executar OCR para testar o pipeline.';
+  els.ocrStatus.textContent = 'Amostra sintética gerada no Canvas. Clique em Executar OCR para testar o pipeline.';
 });
 
 // Controles reativos de CV
@@ -173,10 +173,10 @@ els.btnSynthetic.addEventListener('click', () => {
 els.chkDenoise.addEventListener('change', runPreprocess);
 els.chkThicken.addEventListener('change', runPreprocess);
 
-// Execucao do OCR client-side
+// Execução do OCR client-side
 els.btnRunOcr.addEventListener('click', async () => {
   if (!state.sourceImage) {
-    els.ocrStatus.textContent = 'Carregue uma foto do manuscrito ou gere a amostra sintetica antes do OCR.';
+    els.ocrStatus.textContent = 'Carregue uma foto do manuscrito ou gere a amostra sintética antes do OCR.';
     return;
   }
 
@@ -193,14 +193,14 @@ els.btnRunOcr.addEventListener('click', async () => {
     });
 
     els.ocrRawText.value = result.text.trim();
-    els.ocrStatus.textContent = `Concluido em ${result.elapsedMs} ms | Confianca media: ${result.confidence}%`;
+    els.ocrStatus.textContent = `Concluído em ${result.elapsedMs} ms | Confiança média: ${result.confidence}%`;
 
     const extracted = extractSeriesFromText(result.text);
     if (extracted.length >= 2) {
       els.seriesEditor.value = formatSeriesForEditor(extracted);
       computeAndRenderSeries();
     } else {
-      els.ocrStatus.textContent += ' | Poucos numeros detectados automaticamente: ajuste o texto no editor abaixo.';
+      els.ocrStatus.textContent += ' | Poucos números detectados automaticamente: ajuste o texto no editor abaixo.';
     }
   } catch (err) {
     els.ocrStatus.textContent = `Erro no OCR: ${err.message}`;
@@ -209,7 +209,7 @@ els.btnRunOcr.addEventListener('click', async () => {
   }
 });
 
-// Calculo da serie revisada
+// Cálculo da série revisada
 function computeAndRenderSeries() {
   const parsed = parseEditorInput(els.seriesEditor.value);
   if (parsed.length < 2) {
@@ -224,19 +224,19 @@ function computeAndRenderSeries() {
   els.seriesSummary.innerHTML = `
     <div class="kpi-grid">
       <div class="kpi-card">
-        <span class="kpi-label">Variacao Total (${parsed[0].label} -> ${parsed[parsed.length - 1].label})</span>
+        <span class="kpi-label">Variação Total (${parsed[0].label} -> ${parsed[parsed.length - 1].label})</span>
         <strong class="kpi-value ${analysis.overall.relativePercent >= 0 ? 'pos' : 'neg'}">${fmtSigned(analysis.overall.relativePercent, 2, '%')}</strong>
         <span class="kpi-sub">Fator: ${fmt(analysis.overall.multiplier, 4, 'x')} | Delta: ${fmtSigned(analysis.overall.absoluteDelta, 2)}</span>
       </div>
       <div class="kpi-card">
-        <span class="kpi-label">Taxa Composta por Periodo (CAGR / MG)</span>
+        <span class="kpi-label">Taxa Composta por Período (CAGR / MG)</span>
         <strong class="kpi-value">${fmtSigned(analysis.cagrPercent, 2, '%')}</strong>
-        <span class="kpi-sub">Media Aritmetica: ${fmtSigned(analysis.arithmeticMeanPercent, 2, '%')}</span>
+        <span class="kpi-sub">Média Aritmética: ${fmtSigned(analysis.arithmeticMeanPercent, 2, '%')}</span>
       </div>
       <div class="kpi-card">
         <span class="kpi-label">Arrasto de Volatilidade (MA - MG)</span>
         <strong class="kpi-value">${fmt(analysis.volatilityDragPercent, 3, ' p.p.')}</strong>
-        <span class="kpi-sub">Desvio-padrao das taxas: ${fmt(analysis.rateStdDevPercent, 2, ' p.p.')}</span>
+        <span class="kpi-sub">Desvio-padrão das taxas: ${fmt(analysis.rateStdDevPercent, 2, ' p.p.')}</span>
       </div>
       <div class="kpi-card">
         <span class="kpi-label">Log-Retorno Acumulado (Aditivo)</span>
@@ -277,10 +277,10 @@ function updateDirectCalc() {
 
   els.calcOutput.innerHTML = `
     <div class="mini-metrics">
-      <div><span>Variacao Absoluta (Delta V):</span> <strong>${fmtSigned(res.absoluteDelta, 2)}</strong></div>
-      <div><span>Variacao Percentual (r):</span> <strong class="${res.relativePercent >= 0 ? 'pos' : 'neg'}">${fmtSigned(res.relativePercent, 2, '%')}</strong></div>
+      <div><span>Variação Absoluta (Delta V):</span> <strong>${fmtSigned(res.absoluteDelta, 2)}</strong></div>
+      <div><span>Variação Percentual (r):</span> <strong class="${res.relativePercent >= 0 ? 'pos' : 'neg'}">${fmtSigned(res.relativePercent, 2, '%')}</strong></div>
       <div><span>Fator Multiplicativo (1 + r):</span> <strong>${fmt(res.multiplier, 4, 'x')}</strong></div>
-      <div><span>Retorno Logaritmico ln(V1/V0):</span> <strong>${fmtSigned(res.logReturnPercent, 2, '%')}</strong></div>
+      <div><span>Retorno Logarítmico ln(V1/V0):</span> <strong>${fmtSigned(res.logReturnPercent, 2, '%')}</strong></div>
       <div><span>Taxa reversa p/ voltar a V0:</span> <strong>${fmtSigned(res.asymmetryRecoveryPercent, 2, '%')}</strong></div>
       <div><span>Efeito ida-e-volta (+p% e -p%):</span> <strong class="neg">${fmt(res.roundTripNetLossPercent, 2, '%')}</strong></div>
     </div>
@@ -296,8 +296,8 @@ function updatePpCalc() {
   const res = compareRates(r0, r1);
   els.ppOutput.innerHTML = `
     <div class="mini-metrics">
-      <div><span>Diferenca Absoluta:</span> <strong>${fmtSigned(res.percentagePoints, 2, ' p.p.')}</strong></div>
-      <div><span>Variacao Relativa da Taxa:</span> <strong>${fmtSigned(res.relativeChangePercent, 2, '%')}</strong></div>
+      <div><span>Diferença Absoluta:</span> <strong>${fmtSigned(res.percentagePoints, 2, ' p.p.')}</strong></div>
+      <div><span>Variação Relativa da Taxa:</span> <strong>${fmtSigned(res.relativeChangePercent, 2, '%')}</strong></div>
     </div>
   `;
 }
@@ -315,7 +315,7 @@ function updateChainCalc() {
     <div class="mini-metrics">
       <div><span>Acumulado Composto Real:</span> <strong class="pos">${fmtSigned(res.compoundedPercent, 4, '%')}</strong></div>
       <div><span>Soma Ingenua (Erro didatico):</span> <strong>${fmtSigned(res.naiveSumPercent, 4, '%')}</strong></div>
-      <div><span>Diferenca de Encadeamento:</span> <strong>${fmtSigned(res.compoundingSpreadPP, 4, ' p.p.')}</strong></div>
+      <div><span>Diferença de Encadeamento:</span> <strong>${fmtSigned(res.compoundingSpreadPP, 4, ' p.p.')}</strong></div>
     </div>
   `;
 }
@@ -331,9 +331,9 @@ function updateRetentionCalc() {
   els.retOutput.innerHTML = `
     <div class="mini-metrics">
       <div><span>Churn Rate:</span> <strong class="neg">${fmt(res.churnPercent, 2, '%')}</strong></div>
-      <div><span>GRR (Retencao Bruta):</span> <strong>${fmt(res.grrPercent, 2, '%')}</strong></div>
-      <div><span>NRR (Retencao Liquida):</span> <strong class="${res.nrrPercent >= 100 ? 'pos' : 'neg'}">${fmt(res.nrrPercent, 2, '%')}</strong></div>
-      <div><span>Vida media implicita (1 / Churn):</span> <strong>${Number.isFinite(res.impliedLifetimePeriods) ? fmt(res.impliedLifetimePeriods, 1, ' periodos') : 'Infinito'}</strong></div>
+      <div><span>GRR (Retenção Bruta):</span> <strong>${fmt(res.grrPercent, 2, '%')}</strong></div>
+      <div><span>NRR (Retenção Líquida):</span> <strong class="${res.nrrPercent >= 100 ? 'pos' : 'neg'}">${fmt(res.nrrPercent, 2, '%')}</strong></div>
+      <div><span>Vida média implicita (1 / Churn):</span> <strong>${Number.isFinite(res.impliedLifetimePeriods) ? fmt(res.impliedLifetimePeriods, 1, ' periodos') : 'Infinito'}</strong></div>
     </div>
   `;
 }
@@ -343,7 +343,7 @@ function updateRetentionCalc() {
 els.chainInput.addEventListener('input', updateChainCalc);
 [els.retStart, els.retLost, els.retExp].forEach((el) => el.addEventListener('input', updateRetentionCalc));
 
-// Estado inicial pronto para demonstracao imediata
+// Estado inicial pronto para demonstração imediata
 renderSyntheticManuscript(els.sourceCanvas);
 state.sourceImage = els.sourceCanvas;
 runPreprocess();

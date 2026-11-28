@@ -20,7 +20,7 @@ test('parseLocalizedNumber interpreta formatos pt-BR e en-US', () => {
   assert.equal(parseLocalizedNumber('-12,5'), -12.5);
 });
 
-test('extractSeriesFromText extrai serie rotulada de texto OCR multilinha', () => {
+test('extractSeriesFromText extrai série rotulada de texto OCR multilinha', () => {
   const raw = `
     VENDAS DO SEMESTRE
     Jan: 1.200,00
@@ -39,8 +39,8 @@ test('extractSeriesFromText extrai serie rotulada de texto OCR multilinha', () =
   );
 });
 
-test('parseEditorInput suporta linhas com e sem rotulo', () => {
-  const parsed = parseEditorInput('Mes 1: 100,5\n120,6\nMes 3: 150');
+test('parseEditorInput suporta linhas com e sem rótulo', () => {
+  const parsed = parseEditorInput('Mês 1: 100,5\n120,6\nMes 3: 150');
   assert.equal(parsed.length, 3);
   assert.equal(parsed[0].value, 100.5);
   assert.equal(parsed[1].label, 'P2');

@@ -1,5 +1,5 @@
 /**
- * Renderizador de Graficos Vetoriais em SVG Puro (Zero Chart.js / D3)
+ * Renderizador de Gráficos Vetoriais em SVG Puro (Zero Chart.js / D3)
  * Mantem o bundle ultraleve para GitHub Pages e nitidez vetorial em projetores.
  */
 
@@ -11,11 +11,11 @@ function escapeXml(str) {
 }
 
 /**
- * Desenha grafico duplo: linha de valores absolutos e barras de variacao percentual passo a passo.
+ * Desenha gráfico duplo: linha de valores absolutos e barras de variação percentual passo a passo.
  *
  * @param {HTMLElement} container
- * @param {Array<{label: string, value: number}>} series
- * @param {object} analysis Saida de analyzeSeries()
+ * @param {Array<{label: string, value: number}>} séries
+ * @param {object} analysis Saída de analyzeSeries()
  */
 export function renderSeriesChart(container, series, analysis) {
   if (!container || !series || series.length < 2) return;
@@ -36,7 +36,7 @@ export function renderSeriesChart(container, series, analysis) {
   const xScale = (i) => pad.left + (i / (series.length - 1)) * plotW;
   const yScale = (v) => pad.top + plotH - ((v - yMin) / (yMax - yMin)) * plotH;
 
-  // Grade horizontal (4 niveis)
+  // Grade horizontal (4 níveis)
   const gridLines = [];
   for (let g = 0; g <= 4; g++) {
     const val = yMin + ((yMax - yMin) * g) / 4;
@@ -47,7 +47,7 @@ export function renderSeriesChart(container, series, analysis) {
     `);
   }
 
-  // Polilinha da serie
+  // Polilinha da série
   const pointsAttr = series
     .map((pt, i) => `${xScale(i).toFixed(1)},${yScale(pt.value).toFixed(1)}`)
     .join(' ');
@@ -57,7 +57,7 @@ export function renderSeriesChart(container, series, analysis) {
     series.map((pt, i) => `L ${xScale(i).toFixed(1)} ${yScale(pt.value).toFixed(1)}`).join(' ') +
     ` L ${xScale(series.length - 1).toFixed(1)} ${(pad.top + plotH).toFixed(1)} Z`;
 
-  // Pontos e anotacoes de variacao percentual
+  // Pontos e anotações de variação percentual
   const nodes = series.map((pt, i) => {
     const cx = xScale(i);
     const cy = yScale(pt.value);
@@ -77,7 +77,7 @@ export function renderSeriesChart(container, series, analysis) {
   }).join('');
 
   container.innerHTML = `
-    <svg viewBox="0 0 ${width} ${height}" class="chart-svg" role="img" aria-label="Grafico de evolucao da serie e variacao percentual">
+    <svg viewBox="0 0 ${width} ${height}" class="chart-svg" role="img" aria-label="Gráfico de evolução da série e variação percentual">
       <defs>
         <linearGradient id="areaGrad" x1="0" y1="0" x2="0" y2="1">
           <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.25" />

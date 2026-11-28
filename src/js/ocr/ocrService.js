@@ -1,7 +1,7 @@
 /**
  * Adaptador Client-Side para Tesseract.js v5 (WASM)
- * Carregado sob demanda via CDN leve, compativel 100% com GitHub Pages (HTTPS estatico).
- * Inclui gerenciamento de Worker reutilizavel, timeout explicito e modo numerico estrito.
+ * Carregado sob demanda via CDN leve, compatível 100% com GitHub Pages (HTTPS estático).
+ * Inclui gerenciamento de Worker reutilizável, timeout explícito e modo numérico estrito.
  */
 
 const TESSERACT_CDN = 'https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js';
@@ -25,7 +25,7 @@ function loadTesseractScript(timeoutMs = 15000) {
     script.async = true;
 
     const timer = setTimeout(() => {
-      reject(new Error('Timeout ao baixar biblioteca Tesseract.js. Verifique sua conexao.'));
+      reject(new Error('Timeout ao baixar biblioteca Tesseract.js. Verifique sua conexão.'));
     }, timeoutMs);
 
     script.onload = () => {
@@ -34,7 +34,7 @@ function loadTesseractScript(timeoutMs = 15000) {
     };
     script.onerror = () => {
       clearTimeout(timer);
-      reject(new Error('Nao foi possivel carregar Tesseract.js a partir da CDN.'));
+      reject(new Error('Não foi possível carregar Tesseract.js a partir da CDN.'));
     };
 
     document.head.appendChild(script);
@@ -73,7 +73,7 @@ async function getWorker(lang, onProgress) {
 }
 
 /**
- * Executa OCR sobre um Canvas pre-processado pelo pipeline de Visao Computacional.
+ * Executa OCR sobre um Canvas pre-processado pelo pipeline de Visão Computacional.
  *
  * @param {HTMLCanvasElement} canvas
  * @param {object} options

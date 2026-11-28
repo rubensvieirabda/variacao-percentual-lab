@@ -8,7 +8,7 @@ import {
   computeRetentionMetrics
 } from '../src/js/math/percentageEngine.js';
 
-test('computeTransition calcula variacao, fator, log-retorno e assimetria corretamente', () => {
+test('computeTransition calcula variação, fator, log-retorno e assimetria corretamente', () => {
   const res = computeTransition(100, 50);
   assert.equal(res.absoluteDelta, -50);
   assert.equal(res.relativePercent, -50);
@@ -25,7 +25,7 @@ test('computeTransition trata base zero sem lancar NaN/Infinity silencioso', () 
   assert.equal(res.warnings.length, 1);
 });
 
-test('compareRates separa pontos percentuais de variacao relativa', () => {
+test('compareRates separa pontos percentuais de variação relativa', () => {
   const res = compareRates(10.5, 12.25);
   assert.ok(Math.abs(res.percentagePoints - 1.75) < 1e-9);
   assert.ok(Math.abs(res.relativeChangePercent - (1.75 / 10.5) * 100) < 1e-9);
@@ -45,7 +45,7 @@ test('analyzeSeries demonstra desigualdade MA >= MG e aditividade do log-retorno
     { label: 'T2', value: 75 }   // -50%
   ];
   const res = analyzeSeries(series);
-  // Media aritmetica = 0%, mas CAGR real e negativo (-13.397%)
+  // Média aritmética = 0%, mas CAGR real e negativo (-13.397%)
   assert.ok(Math.abs(res.arithmeticMeanPercent - 0) < 1e-9);
   assert.ok(res.cagrPercent < -13.3 && res.cagrPercent > -13.5);
   assert.ok(res.volatilityDragPercent > 13.3);

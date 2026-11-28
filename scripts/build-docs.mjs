@@ -3,7 +3,7 @@
  *  1. copia src/css + src/js para docs/assets;
  *  2. gera o alias /tp/ a partir de docs/teleprompter.html.
  *
- * src/ continua sendo a fonte unica de CSS/JS (testada por node --test).
+ * src/ continua sendo a fonte única de CSS/JS (testada por node --test).
  */
 import { cpSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
@@ -18,7 +18,7 @@ rmSync(assetsDir, { recursive: true, force: true });
 for (const folder of ['css', 'js']) {
   const source = join(repoRoot, 'src', folder);
   if (!existsSync(source)) {
-    throw new Error(`Pasta de origem nao encontrada: ${source}`);
+    throw new Error(`Pasta de origem não encontrada: ${source}`);
   }
   cpSync(source, join(assetsDir, folder), { recursive: true });
 }
@@ -26,7 +26,7 @@ for (const folder of ['css', 'js']) {
 // Alias curto: /tp/ serve o mesmo Teleprompter Studio com caminhos relativos ajustados.
 const teleprompterHtml = join(docsDir, 'teleprompter.html');
 if (!existsSync(teleprompterHtml)) {
-  throw new Error(`HTML base do alias nao encontrado: ${teleprompterHtml}`);
+  throw new Error(`HTML base do alias não encontrado: ${teleprompterHtml}`);
 }
 const aliasDir = join(docsDir, 'tp');
 mkdirSync(aliasDir, { recursive: true });

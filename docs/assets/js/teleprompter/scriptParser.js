@@ -1,11 +1,11 @@
 /**
  * Parser e Motor de Telemetria de Roteiro para Teleprompter
- * Modulo puro, livre de dependencias de DOM e protegido contra XSS.
+ * Módulo puro, livre de dependências de DOM e protegido contra XSS.
  *
- * Convencoes suportadas:
- * - Cabecalhos de secao: "### [TITULO — SLIDE 4]" ou "## TITULO"
- * - Deixas de direcao/camera (nao faladas): "[PAUSA DE 3 SEGUNDOS]"
- * - Gatilhos automaticos de slide: deteccao de "SLIDE N" em cabecalhos ou deixas
+ * Convenções suportadas:
+ * - Cabecalhos de seção: "### [TÍTULO — SLIDE 4]" ou "## TÍTULO"
+ * - Deixas de direção/câmera (não faladas): "[PAUSA DE 3 SEGUNDOS]"
+ * - Gatilhos automaticos de slide: detecção de "SLIDE N" em cabecalhos ou deixas
  * - Enfase falada: **trecho destacado**
  */
 
@@ -39,7 +39,7 @@ export function countSpokenWords(text) {
 }
 
 /**
- * Converte marcacoes inline (**enfase**, *italico*, [deixa]) em HTML seguro.
+ * Converte marcações inline (**enfase**, *italico*, [deixa]) em HTML seguro.
  * @param {string} line
  * @returns {string}
  */
@@ -81,7 +81,7 @@ export function parseTeleprompterScript(rawText) {
     const line = rawLine.trim();
     if (!line || /^-{3,}$/.test(line)) continue;
 
-    // 1. Cabecalho de secao (## ou ###)
+    // 1. Cabecalho de seção (## ou ###)
     const headingMatch = line.match(/^#{1,4}\s+(.+)$/);
     if (headingMatch) {
       const titleClean = headingMatch[1].replace(/^\[|\]$/g, '').trim();
@@ -178,7 +178,7 @@ export function formatDuration(totalSeconds) {
 
 /**
  * Estima palavras por minuto (WPM) com base na velocidade de rolagem em px/s,
- * altura de linha e densidade media de palavras por linha no viewport.
+ * altura de linha e densidade média de palavras por linha no viewport.
  */
 export function estimateWpm({ pxPerSecond, fontSizePx, lineHeight, columnWidthPx }) {
   if (pxPerSecond <= 0 || fontSizePx <= 0 || lineHeight <= 0 || columnWidthPx <= 0) {
@@ -186,7 +186,7 @@ export function estimateWpm({ pxPerSecond, fontSizePx, lineHeight, columnWidthPx
   }
   const linePx = fontSizePx * lineHeight;
   const linesPerMinute = (pxPerSecond * 60) / linePx;
-  // Estimativa conservadora: largura media de caractere ~0.52 * fontSize, palavra media + espaco ~6.2 caracteres
+  // Estimativa conservadora: largura média de caractere ~0.52 * fontSize, palavra média + espaço ~6.2 caracteres
   const charsPerLine = Math.max(12, columnWidthPx / (fontSizePx * 0.52));
   const wordsPerLine = charsPerLine / 6.2;
   return Math.round(linesPerMinute * wordsPerLine);

@@ -1,8 +1,8 @@
 /**
  * Controlador Interativo do Teleprompter Studio
- * - Motor 60fps independente de taxa de atualizacao (requestAnimationFrame + dt)
- * - Sincronizacao bidirecional com slides.html via BroadcastChannel
- * - Persistencia em localStorage, import/export .md, countdown 3-2-1 e controle por voz opcional
+ * - Motor 60fps independente de taxa de atualização (requestAnimationFrame + dt)
+ * - Sincronização bidirecional com slides.html via BroadcastChannel
+ * - Persistência em localStorage, import/export .md, countdown 3-2-1 e controle por voz opcional
  */
 
 import {
@@ -166,7 +166,7 @@ function showToast(msg) {
   }, 2400);
 }
 
-/* ==================== RENDERIZACAO DO ROTEIRO ==================== */
+/* ==================== RENDERIZAÇÃO DO ROTEIRO ==================== */
 function renderScript() {
   state.parsed = parseTeleprompterScript(state.rawScript);
   const { blocks, sections } = state.parsed;
@@ -175,7 +175,7 @@ function renderScript() {
     els.scriptColumn.innerHTML = `
       <div class="tp-empty-state">
         <p>Nenhum roteiro carregado.</p>
-        <p>Clique em <strong>Roteiro (E)</strong> para escrever ou restaurar o roteiro completo do Modulo 1.</p>
+        <p>Clique em <strong>Roteiro (E)</strong> para escrever ou restaurar o roteiro completo do Módulo 1.</p>
       </div>
     `;
     els.chapterList.innerHTML = '';
@@ -211,7 +211,7 @@ function renderScript() {
   updateTelemetry();
 }
 
-/* ==================== APLICACAO DE CONFIGURACOES (DESIGN TOKENS) ==================== */
+/* ==================== APLICAÇÃO DE CONFIGURAÇÕES (DESIGN TOKENS) ==================== */
 function applySettings() {
   const s = state.settings;
   els.html.setAttribute('data-theme', s.theme);
@@ -353,7 +353,7 @@ function tick(ts) {
   detectActiveMarker();
 
   if (els.scroller.scrollTop >= getMaxScroll() - 1) {
-    pausePlayback('Fim do roteiro alcancado.');
+    pausePlayback('Fim do roteiro alcançado.');
     return;
   }
 
@@ -364,7 +364,7 @@ function startPlaybackNow() {
   state.isPlaying = true;
   state.lastFrameTs = 0;
   state.scrollFloat = els.scroller.scrollTop;
-  els.playLabel.textContent = 'Pausar (Espaco)';
+  els.playLabel.textContent = 'Pausar (Espaço)';
   els.btnPlayPause.classList.remove('tp-btn-primary');
   els.btnPlayPause.classList.add('tp-btn-active');
   scheduleHudHide();
@@ -406,7 +406,7 @@ function pausePlayback(reason = null) {
   state.isPlaying = false;
   state.isCountingDown = false;
   els.countdownOverlay.hidden = true;
-  els.playLabel.textContent = 'Iniciar (Espaco)';
+  els.playLabel.textContent = 'Iniciar (Espaço)';
   els.btnPlayPause.classList.add('tp-btn-primary');
   els.btnPlayPause.classList.remove('tp-btn-active');
   els.body.classList.remove('hud-hidden');
@@ -462,7 +462,7 @@ function revealHudTemporarily() {
 function toggleVoiceAssist() {
   const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
   if (!SpeechRecognition) {
-    showToast('Web Speech API indisponivel neste navegador. Use Espaco ou Seta Cima/Baixo.');
+    showToast('Web Speech API indisponível neste navegador. Use Espaço ou Seta Cima/Baixo.');
     return;
   }
 
@@ -522,7 +522,7 @@ function toggleVoiceAssist() {
     els.btnVoiceAssist.classList.add('tp-btn-active');
     showToast('Voz ativa: diga "iniciar teleprompter" ou "pausar teleprompter".');
   } catch (err) {
-    showToast(`Microfone indisponivel (${err.message}).`);
+    showToast(`Microfone indisponível (${err.message}).`);
   }
 }
 
@@ -636,7 +636,7 @@ els.chkSlideSync.addEventListener('change', () => { state.settings.slideSync = e
 els.btnResetSettings.addEventListener('click', () => {
   state.settings = { ...DEFAULT_SETTINGS };
   applySettings();
-  showToast('Configuracoes restauradas para o padrao de estudio.');
+  showToast('Configurações restauradas para o padrão de estúdio.');
 });
 
 // Editor modal
@@ -663,7 +663,7 @@ els.btnLoadDefaultScript.addEventListener('click', () => {
   els.scriptTextarea.value = DEFAULT_TELEPROMPTER_SCRIPT;
   saveScript(DEFAULT_TELEPROMPTER_SCRIPT);
   renderScript();
-  showToast('Roteiro original do Modulo 1 restaurado.');
+  showToast('Roteiro original do Módulo 1 restaurado.');
 });
 
 els.importScriptInput.addEventListener('change', (e) => {
@@ -703,7 +703,7 @@ els.btnFullscreen.addEventListener('click', () => {
   }
 });
 
-// Sincronizacao manual de scroll (roda do mouse ou toque)
+// Sincronização manual de scroll (roda do mouse ou toque)
 els.scroller.addEventListener('scroll', () => {
   if (!state.isPlaying) {
     state.scrollFloat = els.scroller.scrollTop;
@@ -789,7 +789,7 @@ document.addEventListener('keydown', (e) => {
   }
 });
 
-// Inicializacao
+// Inicialização
 renderScript();
 applySettings();
 detectActiveMarker();

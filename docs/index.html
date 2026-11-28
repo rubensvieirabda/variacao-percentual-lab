@@ -3,27 +3,27 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Modulo 1 - Variacao Percentual | Laboratorio OCR &amp; Estatistica</title>
+  <title>Módulo 1 - Variação Percentual | Laboratório OCR &amp; Estatística</title>
   <link rel="stylesheet" href="./assets/css/style.css" />
 </head>
 <body>
   <header class="topbar">
     <div class="brand">
-      <span class="brand-tag">MODULO 01 // ESTATISTICA E MATEMATICA APLICADA</span>
-      <span class="brand-title">Variacao Percentual: Laboratorio OCR Client-Side</span>
+      <span class="brand-tag">MÓDULO 01 // ESTATÍSTICA E MATEMÁTICA APLICADA</span>
+      <span class="brand-title">Variação Percentual: Laboratório OCR Client-Side</span>
     </div>
     <nav class="nav-links">
-      <a class="btn btn-primary" href="./slides.html">Abrir Apresentacao (Slides)</a>
+      <a class="btn btn-primary" href="./slides.html">Abrir Apresentação (Slides)</a>
       <a class="btn" href="./teleprompter.html">Teleprompter Studio</a>
       <a class="btn" href="./FUNDAMENTACAO_MATEMATICA.md">Apostila Formal</a>
     </nav>
   </header>
 
   <main class="container">
-    <!-- SECAO 1: CAPTURA DE MANUSCRITO + VISAO COMPUTACIONAL + OCR -->
+    <!-- SEÇÃO 1: CAPTURA DE MANUSCRITO + VISÃO COMPUTACIONAL + OCR -->
     <section class="panel">
       <div class="panel-header">
-        <h2>[01] Leitura de Manuscrito em Papel (Visao Computacional + Tesseract.js WASM)</h2>
+        <h2>[01] Leitura de Manuscrito em Papel (Visão Computacional + Tesseract.js WASM)</h2>
         <span class="panel-sub">Processamento 100% local no navegador (zero servidor / pronto para GitHub Pages)</span>
       </div>
 
@@ -31,7 +31,7 @@
         <label class="btn" for="fileInput">Carregar Foto do Papel</label>
         <input id="fileInput" type="file" accept="image/*" capture="environment" hidden />
 
-        <button id="btnCamera" class="btn" type="button">Ativar Camera</button>
+        <button id="btnCamera" class="btn" type="button">Ativar Câmera</button>
         <button id="btnCapture" class="btn btn-primary" type="button" hidden>Capturar Quadro</button>
         <button id="btnSynthetic" class="btn" type="button">Gerar Amostra de Caderno</button>
         <button id="btnRunOcr" class="btn btn-primary" type="button">Executar OCR</button>
@@ -44,19 +44,19 @@
           <span id="sensitivityVal">0.14</span>
         </label>
         <label class="control-group">
-          <input id="chkDenoise" type="checkbox" checked /> Limpar Ruido do Papel
+          <input id="chkDenoise" type="checkbox" checked /> Limpar Ruído do Papel
         </label>
         <label class="control-group">
-          <input id="chkThicken" type="checkbox" /> Engrossar Traco Fino
+          <input id="chkThicken" type="checkbox" /> Engrossar Traço Fino
         </label>
         <label class="control-group">
-          <input id="chkNumericOnly" type="checkbox" /> Whitelist Numerica Estrita
+          <input id="chkNumericOnly" type="checkbox" /> Whitelist Numérica Estrita
         </label>
         <label class="control-group">
           Idioma OCR:
           <select id="ocrLang" style="width:auto; padding:0.2rem 0.4rem;">
-            <option value="por" selected>Portugues (por)</option>
-            <option value="eng">Ingles (eng)</option>
+            <option value="por" selected>Português (por)</option>
+            <option value="eng">Inglês (eng)</option>
           </select>
         </label>
       </div>
@@ -65,11 +65,11 @@
 
       <div class="canvas-grid">
         <figure class="canvas-box">
-          <figcaption>1. Entrada Original (Manuscrito / Camera)</figcaption>
+          <figcaption>1. Entrada Original (Manuscrito / Câmera)</figcaption>
           <canvas id="sourceCanvas"></canvas>
         </figure>
         <figure class="canvas-box">
-          <figcaption>2. Pre-processamento CV (Luminancia + Integral Image + Binarizacao Adaptativa)</figcaption>
+          <figcaption>2. Pre-processamento CV (Luminância + Integral Image + Binarização Adaptativa)</figcaption>
           <canvas id="processedCanvas"></canvas>
         </figure>
       </div>
@@ -78,11 +78,11 @@
       <div id="ocrStatus" class="status-bar">Pronto para executar reconhecimento optico (Tesseract.js v5).</div>
     </section>
 
-    <!-- SECAO 2: VALIDACAO HUMANA + ANALISE DE SERIE TEMPORAL -->
+    <!-- SEÇÃO 2: VALIDACAO HUMANA + ANALISE DE SÉRIE TEMPORAL -->
     <section class="panel">
       <div class="panel-header">
-        <h2>[02] Extracao, Revisao Humana e Motor Estatistico da Serie</h2>
-        <span class="panel-sub">Human-in-the-Loop: valide os numeros lidos do caderno antes da modelagem</span>
+        <h2>[02] Extração, Revisão Humana e Motor Estatístico da Série</h2>
+        <span class="panel-sub">Human-in-the-Loop: valide os números lidos do caderno antes da modelagem</span>
       </div>
 
       <div class="split-2">
@@ -91,7 +91,7 @@
           <textarea id="ocrRawText" placeholder="O texto reconhecido do manuscrito aparecera aqui..."></textarea>
         </div>
         <div>
-          <label class="field-label" for="seriesEditor">Serie Estruturada (Rotulo: Valor — uma linha por periodo)</label>
+          <label class="field-label" for="seriesEditor">Série Estruturada (Rótulo: Valor — uma linha por período)</label>
           <textarea id="seriesEditor">Jan: 1200,00
 Fev: 1440,00
 Mar: 1152,00
@@ -102,7 +102,7 @@ Jun: 1824,77</textarea>
       </div>
 
       <div class="controls-row" style="margin-top:0.85rem;">
-        <button id="btnComputeSeries" class="btn btn-primary" type="button">Calcular Variacoes e Plotar Serie</button>
+        <button id="btnComputeSeries" class="btn btn-primary" type="button">Calcular Variações e Plotar Série</button>
       </div>
 
       <div id="seriesSummary"></div>
@@ -112,7 +112,7 @@ Jun: 1824,77</textarea>
         <table>
           <thead>
             <tr>
-              <th>Transicao</th>
+              <th>Transição</th>
               <th>V0 (Base)</th>
               <th>V1 (Atual)</th>
               <th>Delta Abs.</th>
@@ -127,16 +127,16 @@ Jun: 1824,77</textarea>
       </div>
     </section>
 
-    <!-- SECAO 3: LABORATÓRIO DOS 4 PILARES DO MODULO 1 -->
+    <!-- SEÇÃO 3: LABORATÓRIO DOS 4 PILARES DO MÓDULO 1 -->
     <section class="panel">
       <div class="panel-header">
         <h2>[03] Simuladores Diretos: Assimetria, Pontos Percentuais, IPCA e Churn/NRR</h2>
-        <span class="panel-sub">Demonstracao interativa das armadilhas classicas em sala de aula</span>
+        <span class="panel-sub">Demonstração interativa das armadilhas classicas em sala de aula</span>
       </div>
 
       <div class="tools-grid">
         <div class="tool-box">
-          <h3>A. Transicao Simples &amp; Assimetria</h3>
+          <h3>A. Transição Simples &amp; Assimetria</h3>
           <div class="input-pair">
             <div>
               <label class="field-label" for="calcV0">Base (V0)</label>
@@ -167,13 +167,13 @@ Jun: 1824,77</textarea>
 
         <div class="tool-box">
           <h3>C. Encadeamento Composto (IPCA)</h3>
-          <label class="field-label" for="chainInput">Taxas mensais em % (separadas por espaco ou ;)</label>
+          <label class="field-label" for="chainInput">Taxas mensais em % (separadas por espaço ou ;)</label>
           <input id="chainInput" type="text" value="0.42 0.56 0.16 0.38 0.46 0.21" style="margin-bottom:0.75rem;" />
           <div id="chainOutput"></div>
         </div>
 
         <div class="tool-box">
-          <h3>D. Metricas de Dados: Churn, GRR &amp; NRR</h3>
+          <h3>D. Métricas de Dados: Churn, GRR &amp; NRR</h3>
           <div class="input-pair">
             <div>
               <label class="field-label" for="retStart">MRR Inicial</label>
@@ -185,7 +185,7 @@ Jun: 1824,77</textarea>
             </div>
           </div>
           <div style="margin-bottom:0.75rem;">
-            <label class="field-label" for="retExp">Expansao / Upsell</label>
+            <label class="field-label" for="retExp">Expansão / Upsell</label>
             <input id="retExp" type="number" step="any" value="8200" />
           </div>
           <div id="retOutput"></div>
@@ -195,7 +195,7 @@ Jun: 1824,77</textarea>
   </main>
 
   <footer class="footer">
-    Modulo 1 — Variacao Percentual | Arquitetura estatica client-side para GitHub Pages | Rubens Vieira
+    Módulo 1 — Variação Percentual | Arquitetura estática client-side para GitHub Pages | Rubens Vieira
   </footer>
 
   <script type="module" src="./assets/js/ui/app.js"></script>

@@ -8,9 +8,9 @@ if command -v npm >/dev/null 2>&1; then
   (cd "$ROOT" && npm run build:docs)
 fi
 
-echo "Iniciando servidor estatico local em http://localhost:${PORT} (raiz: docs/)"
-echo "Laboratorio:  http://localhost:${PORT}/index.html"
-echo "Apresentacao: http://localhost:${PORT}/slides.html"
+echo "Iniciando servidor estático local em http://localhost:${PORT} (raiz: docs/)"
+echo "Laboratório:  http://localhost:${PORT}/index.html"
+echo "Apresentação: http://localhost:${PORT}/slides.html"
 echo "Teleprompter: http://localhost:${PORT}/teleprompter.html (atalho: /tp/)"
 
 cd "$ROOT/docs"

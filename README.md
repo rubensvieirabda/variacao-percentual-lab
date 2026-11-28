@@ -1,19 +1,19 @@
 # Módulo 1 — Variação Percentual
 
-[![CI e GitHub Pages](https://github.com/rubensvieirabda/modulo01-variacao-percentual-lab/actions/workflows/deploy-pages.yml/badge.svg)](https://github.com/rubensvieirabda/modulo01-variacao-percentual-lab/actions/workflows/deploy-pages.yml)
+[![CI e GitHub Pages](https://github.com/rubensvieirabda/modulo01-variação-percentual-lab/actions/workflows/deploy-pages.yml/badge.svg)](https://github.com/rubensvieirabda/modulo01-variação-percentual-lab/actions/workflows/deploy-pages.yml)
 
 Aula completa sobre **variação percentual** com Apresentação, Teleprompter e Laboratório de OCR de manuscritos — tudo client-side, sem backend e pronto para GitHub Pages.
 
-**Site:** https://rubensvieirabda.github.io/modulo01-variacao-percentual-lab/  
-**Repositório:** https://github.com/rubensvieirabda/modulo01-variacao-percentual-lab
+**Site:** https://rubensvieirabda.github.io/modulo01-variação-percentual-lab/  
+**Repositório:** https://github.com/rubensvieirabda/modulo01-variação-percentual-lab
 
 ## Acesso rápido
 
 | Recurso | Publicado | Local (`npm run serve`) |
 | --- | --- | --- |
-| Laboratório OCR | [`/`](https://rubensvieirabda.github.io/modulo01-variacao-percentual-lab/) | `http://localhost:8080/` |
-| Slides da aula | [`/slides.html`](https://rubensvieirabda.github.io/modulo01-variacao-percentual-lab/slides.html) | `http://localhost:8080/slides.html` |
-| Teleprompter | [`/tp/`](https://rubensvieirabda.github.io/modulo01-variacao-percentual-lab/tp/) | `http://localhost:8080/tp/` |
+| Laboratório OCR | [`/`](https://rubensvieirabda.github.io/modulo01-variação-percentual-lab/) | `http://localhost:8080/` |
+| Slides da aula | [`/slides.html`](https://rubensvieirabda.github.io/modulo01-variação-percentual-lab/slides.html) | `http://localhost:8080/slides.html` |
+| Teleprompter | [`/tp/`](https://rubensvieirabda.github.io/modulo01-variação-percentual-lab/tp/) | `http://localhost:8080/tp/` |
 
 ## O que há no projeto
 
@@ -52,7 +52,7 @@ Alternativas: `./scripts/serve-local.ps1` (Windows) ou `./scripts/serve-local.sh
 
 1. `git push -u origin main`
 2. No GitHub: **Settings → Pages → Build and deployment → Source: GitHub Actions**
-3. O workflow `.github/workflows/deploy-pages.yml` roda os testes, gera `docs/assets/` e `docs/tp/` e publica `docs/`.
+3. O workflow `.github/workflows/deploy-pages.yml` roda os testes, gera `docs/assets/` e `docs/tp/` e pública `docs/`.
 
 ## Palavras-chave
 
