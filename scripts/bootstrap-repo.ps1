@@ -47,6 +47,6 @@ if ($RepoUrl -ne "") {
     Write-Host "Concluído. No GitHub, acesse Settings > Pages > Source e selecione 'GitHub Actions'." -ForegroundColor Green
 } else {
     Write-Host "[5/5] Repositório local pronto. Para publicar:" -ForegroundColor Green
-    Write-Host "      git remote add origin https://github.com/SEU_USUARIO/variação-percentual-lab.git"
+    Write-Host "      git remote add origin https://github.com/SEU_USUARIO/variacao-percentual-lab.git"
     Write-Host "      git push -u origin main"
 }
