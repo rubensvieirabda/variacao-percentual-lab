@@ -19,7 +19,7 @@ RECURSOS DA AULA
 - Apresentação em slides: ./slides.html
 - Teleprompter Studio (sincronizado com os slides): ./teleprompter.html
 - Roteiro completo em Markdown: ./TELEPROMPTER_AULA01.md
-- Apostila formal: ./FUNDAMENTACAO_MATEMATICA.md
+- Apostila formal: ./FUNDAMENTAÇÃO_MATEMÁTICA.md
 - Decisão arquitetural (por que 100% client-side): ./ADR-001-client-side-cv-ocr.md
 
 CONCEITOS-CHAVE

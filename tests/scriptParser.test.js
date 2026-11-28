@@ -10,7 +10,7 @@ import {
 import { DEFAULT_TELEPROMPTER_SCRIPT } from '../src/js/teleprompter/defaultScript.js';
 
 test('countSpokenWords ignora deixas entre colchetes e marcações markdown', () => {
-  const sample = '[PAUSA DE 3 SEGUNDOS] Ola **turma**, vamos calcular *variação*!';
+  const sample = '[PAUSA DE 3 SEGUNDOS] Olá **turma**, vamos calcular *variação*!';
   assert.equal(countSpokenWords(sample), 5);
 });
 
@@ -26,7 +26,7 @@ test('parseTeleprompterScript detecta seções, gatilhos de slide e conta deixas
   const md = `
 ### [ABERTURA — SLIDE 1]
 [OLHAR PARA A CÂMERA]
-Ola turma, bem-vindos ao módulo.
+Olá turma, bem-vindos ao módulo.
 
 ### [ASSIMETRIA — SLIDE 4]
 Cair 50% e subir 50% não retorna a base.

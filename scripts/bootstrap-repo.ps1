@@ -11,7 +11,7 @@ if (-not (Get-Command git -ErrorAction SilentlyContinue)) {
 }
 
 if (Get-Command node -ErrorAction SilentlyContinue) {
-    Write-Host "[2/5] Executando suite de testes unitarios..." -ForegroundColor Cyan
+    Write-Host "[2/5] Executando suite de testes unitários..." -ForegroundColor Cyan
     node --test tests/*.test.js
 } else {
     Write-Warning "Node.js não encontrado. Pulando testes locais (o GitHub Actions executara os testes no push)."
@@ -47,6 +47,6 @@ if ($RepoUrl -ne "") {
     Write-Host "Concluído. No GitHub, acesse Settings > Pages > Source e selecione 'GitHub Actions'." -ForegroundColor Green
 } else {
     Write-Host "[5/5] Repositório local pronto. Para publicar:" -ForegroundColor Green
-    Write-Host "      git remote add origin https://github.com/SEU_USUARIO/variacao-percentual-lab.git"
+    Write-Host "      git remote add origin https://github.com/SEU_USUARIO/variação-percentual-lab.git"
     Write-Host "      git push -u origin main"
 }

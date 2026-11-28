@@ -7,7 +7,7 @@ echo "[1/5] Verificando ferramentas (git, node)..."
 command -v git >/dev/null 2>&1 || { echo "Erro: git não encontrado."; exit 1; }
 
 if command -v node >/dev/null 2>&1; then
-  echo "[2/5] Executando suite de testes unitarios..."
+  echo "[2/5] Executando suite de testes unitários..."
   node --test tests/*.test.js
 else
   echo "Aviso: Node.js não encontrado. Os testes serao executados no GitHub Actions."
@@ -41,6 +41,6 @@ if [ -n "$REPO_URL" ]; then
   echo "Concluído. No GitHub, acesse Settings > Pages > Source e selecione 'GitHub Actions'."
 else
   echo "[5/5] Repositório local pronto. Para publicar:"
-  echo "      git remote add origin https://github.com/SEU_USUARIO/variacao-percentual-lab.git"
+  echo "      git remote add origin https://github.com/SEU_USUARIO/variação-percentual-lab.git"
   echo "      git push -u origin main"
 fi

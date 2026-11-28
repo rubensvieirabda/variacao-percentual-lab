@@ -2,14 +2,14 @@
 
 ## 1. Contexto Histórico e Epistemologico
 
-A representação em centesimos nasceu na prática mercantil europeia entre os séculos XV e XVI, sobretudo nas cidades-estado italianas (Veneza, Florenca e Genova). Comerciantes precisavam padronizar calculos de juros, descontos, impostos e margens comerciais em uma escala comum de base 100. A locução italiana *per cento* ("por cem") foi abreviada progressivamente em livros-razao manuscritos (`p cento` -> `p c°` -> `0/0` -> `%`).
+A representação em centesimos nasceu na prática mercantil europeia entre os séculos XV e XVI, sobretudo nas cidades-estado italianas (Veneza, Florença e Gênova). Comerciantes precisavam padronizar calculos de juros, descontos, impostos e margens comerciais em uma escala comum de base 100. A locução italiana *per cento* ("por cem") foi abreviada progressivamente em livros-razão manuscritos (`p cento` -> `p c°` -> `0/0` -> `%`).
 
 Marcos historicos fundamentais:
 
 - **Luca Pacioli (1494):** em *Summa de aritmética, geometria, proportioni et proportionalita*, sistematizou o cálculo mercantil, as proporções comerciais e o método das partidas dobradas.
 - **Simon Stevin (1585):** popularizou o sistema decimal (*De Thiende*) e publicou tabelas sistematicas de juros compostos.
 - **Jacob Bernoulli (1683) e Leonhard Euler (sec. XVIII):** ao estudar capitalização continua de taxas percentuais, Bernoulli descobriu o limite fundamental $\lim_{n \to \infty} (1 + 1/n)^n = e$, conectando taxas discretas ao cálculo exponencial e logarítmico.
-- **Etienne Laspeyres (1871), Hermann Paasche (1874) e Irving Fisher (1922):** estabeleceram a Teoria dos Números-Índices, base metodologica dos índices modernos de inflação (como o IPCA do IBGE).
+- **Étienne Laspeyres (1871), Hermann Paasche (1874) e Irving Fisher (1922):** estabeleceram a Teoria dos Números-Índices, base metodologica dos índices modernos de inflação (como o IPCA do IBGE).
 
 ---
 
@@ -28,7 +28,7 @@ $$r = \frac{V_1 - V_0}{V_0} = \frac{V_1}{V_0} - 1, \qquad r_{\%} = 100 \cdot r$$
 $$F = 1 + r = \frac{V_1}{V_0} \implies V_1 = V_0 \cdot F$$
 
 **Restrições de domínio (furos comuns a evitar):**
-1. **Base nula ($V_0 = 0$):** a razao $r$ é matematicamente indefinida.
+1. **Base nula ($V_0 = 0$):** a razão $r$ é matematicamente indefinida.
 2. **Base negativa ($V_0 < 0$):** a fórmula algébrica direta inverte o sinal da variação. Exemplo: lucro passando de $-100$ para $+50$ produz $(50 - (-100))/(-100) = -1,50$, o que gera interpretação absurda se lido como "queda de 150%".
 
 ### 2.2 Assimetria Multiplicativa
@@ -72,7 +72,7 @@ Propriedades estruturais usadas em econometria e séries temporais (Box & Jenkin
 
 ## 3. Pontos Percentuais (p.p.) vs. Variação Percentual (%)
 
-Quando a propria grandeza observada já e uma taxa (ex.: Taxa Selic passando de $10{,}50\%$ para $12{,}25\%$):
+Quando a própria grandeza observada já e uma taxa (ex.: Taxa Selic passando de $10{,}50\%$ para $12{,}25\%$):
 
 - **Variação em pontos percentuais (diferença absoluta):** $12{,}25 - 10{,}50 = +1{,}75\text{ p.p.}$ (ou $+175\text{ bps}$, *basis points*).
 - **Variação percentual relativa:** $\frac{12{,}25 - 10{,}50}{10{,}50} \approx +16{,}67\%$.
@@ -89,4 +89,4 @@ Quando a propria grandeza observada já e uma taxa (ex.: Taxa Selic passando de 
 | **Dados & Produto** | MoM, QoQ, YoY, YTD | Taxas de crescimento comparativas por janela de calendario. |
 | **SaaS & Assinaturas** | Churn Rate | Proporção de clientes ou receita recorrente (MRR) cancelada sobre a base inicial do período. |
 | **SaaS & Assinaturas** | GRR e NRR | Retenção bruta (sem expansão, teto 100%) e retenção líquida (inclui expansão/upsell). |
-| **Bioestatística / Saúde** | Taxa de Crescimento ($r$) e $\log_2\text{FC}$ | Variação proporcional de incidência epidemiologica e razao logarítmica de expressão genica. |
+| **Bioestatística / Saúde** | Taxa de Crescimento ($r$) e $\log_2\text{FC}$ | Variação proporcional de incidência epidemiologica e razão logarítmica de expressão gênica. |

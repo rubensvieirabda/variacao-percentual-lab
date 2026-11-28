@@ -35,5 +35,5 @@ Adotar uma arquitetura **100% client-side** composta por:
 
 ## Consequencias
 
-- **Positivas:** Carregamento quase instantaneo da página, zero dependências de build (`webpack`/`vite` dispensáveis), privacidade integral em sala de aula e pipeline CI/CD simples com testes unitarios nativos em Node.
+- **Positivas:** Carregamento quase instantaneo da página, zero dependências de build (`webpack`/`vite` dispensáveis), privacidade integral em sala de aula e pipeline CI/CD simples com testes unitários nativos em Node.
 - **Limitações conhecidas:** O Tesseract LSTM apresenta desempenho otimo em escrita blocada/legível e papel bem iluminado; para manuscrito cursivo muito inclinado, o fluxo exige revisão rapida no editor *Human-in-the-Loop* (decisão intencional também sob o ponto de vista pedagogico de auditoria de dados).

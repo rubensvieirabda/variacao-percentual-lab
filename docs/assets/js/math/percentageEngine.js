@@ -50,13 +50,13 @@ export function computeTransition(v0, v1) {
       asymmetryRecoveryPercent: null,
       roundTripNetLossPercent: null,
       direction: absoluteDelta > 0 ? 'aumento' : absoluteDelta < 0 ? 'queda' : 'estável',
-      warnings: ['Base inicial igual a zero (V0 = 0): variação percentual é matematicamente indefinida (divisão por zero). Utilize variação absoluta ou analise de fluxo.']
+      warnings: ['Base inicial igual a zero (V0 = 0): variação percentual é matematicamente indefinida (divisão por zero). Utilize variação absoluta ou análise de fluxo.']
     };
   }
 
   const warnings = [];
   if (v0 < 0) {
-    warnings.push('Base inicial negativa (V0 < 0): a fórmula padrão (V1 - V0) / V0 inverte o sinal intuitivo. Em finanças/contabilidade, prefira |V0| no denominador ou analise a variação absoluta.');
+    warnings.push('Base inicial negativa (V0 < 0): a fórmula padrão (V1 - V0) / V0 inverte o sinal intuitivo. Em finanças/contabilidade, prefira |V0| no denominador ou análise a variação absoluta.');
   }
 
   // Usa |v0| opcional? Mantemos definição padrão + alerta explícito quando v0 < 0
@@ -239,7 +239,7 @@ export function chainRates(percentRates) {
 }
 
 /**
- * Calcula taxa de Churn e Retenção (GRR / NRR) para dados de negocio/SaaS.
+ * Calcula taxa de Churn e Retenção (GRR / NRR) para dados de negócio/SaaS.
  */
 export function computeRetentionMetrics({
   startBase,

@@ -5,7 +5,7 @@
  * Convenções suportadas:
  * - Cabecalhos de seção: "### [TÍTULO — SLIDE 4]" ou "## TÍTULO"
  * - Deixas de direção/câmera (não faladas): "[PAUSA DE 3 SEGUNDOS]"
- * - Gatilhos automaticos de slide: detecção de "SLIDE N" em cabecalhos ou deixas
+ * - Gatilhos automáticos de slide: detecção de "SLIDE N" em cabecalhos ou deixas
  * - Enfase falada: **trecho destacado**
  */
 
@@ -112,7 +112,7 @@ export function parseTeleprompterScript(rawText) {
       continue;
     }
 
-    // 2. Deixa isolada em linha propria: [TEXTO] ou `[TEXTO]`
+    // 2. Deixa isolada em linha própria: [TEXTO] ou `[TEXTO]`
     const cueMatch = line.match(/^`?\[([^\]]+)\]`?$/);
     if (cueMatch) {
       const cueText = cueMatch[1].trim();
